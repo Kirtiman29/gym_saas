@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#f2ca50", "on-background": "#e2e3e0", "inverse-surface": "#e2e3e0", "secondary-fixed-dim": "#45dfa4", "on-secondary-fixed-variant": "#005137", "on-primary-fixed-variant": "#574500", "inverse-primary": "#735c00", "on-secondary": "#003825", "on-secondary-fixed": "#002114", "surface-variant": "#333534", "background": "#121413", "surface-tint": "#e9c349", "on-tertiary-container": "#254188", "on-surface": "#e2e3e0", "secondary-container": "#00bd85", "on-primary-container": "#554300", "surface-container": "#1e201f", "surface-dim": "#121413", "tertiary-fixed": "#dbe1ff", "tertiary-fixed-dim": "#b4c5ff", "secondary-fixed": "#68fcbf", "surface-container-low": "#1a1c1b", "on-primary-fixed": "#241a00", "on-secondary-container": "#00452e", "primary-fixed-dim": "#e9c349", "tertiary-container": "#97b0ff", "primary-fixed": "#ffe088", "surface-bright": "#383a38", "on-error-container": "#ffdad6", "surface": "#121413", "on-tertiary": "#082b72", "on-tertiary-fixed-variant": "#27438a", "surface-container-highest": "#333534", "error-container": "#93000a", "outline": "#99907c", "tertiary": "#bfcdff", "surface-container-high": "#282a29", "on-surface-variant": "#d0c5af", "inverse-on-surface": "#2f3130", "on-primary": "#3c2f00", "error": "#ffb4ab", "surface-container-lowest": "#0d0f0e", "outline-variant": "#4d4635", "secondary": "#45dfa4", "primary-container": "#d4af37", "on-tertiary-fixed": "#00174b", "on-error": "#690005" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-lg": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-xl": "2rem" }, fontFamily: { "label-md": ["Space Grotesk"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "headline-xl-mobile": ["Sora"], "headline-md": ["Sora"], "label-sm": ["Space Grotesk"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Sora"], "headline-lg": ["Sora"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "500" }], "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "500" }], "headline-xl-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "500" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "600" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }] } } } }</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#0d0f0e;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased flex flex-col selection:bg-primary-container selection:text-surface-container-lowest"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Aurum Fitness Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UZQu0zOrxaFb9cpCY-ijH91hLdf6teiUd5eK3nILlRthc2fteaWphprntlagcRboavas8hcADTdq-6gFrP1aGnm2tBw9HtGufjDhgSnttOkNuqIdpCmoi-MKlHrw2x9_Ufz0Bc397qGULoZC3WLCANqlHB_521S9NexHX8orPp7MAnmgzsEMtaRoGhRet_lm4EwiI5FEZsI8Nn1HSPsEpsq1oGTAp0WLPrkdsvpE6xxg"/><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase">Aurum</span><span class="font-headline-md text-headline-md font-light text-primary/80 uppercase ml-space-xs">Today</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"><span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span><span class="font-label-sm text-label-sm text-secondary tracking-widest font-semibold">14D</span></div><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="relative flex items-center justify-center p-0.5 rounded-full shadow-[0_0_14px_rgba(212,175,55,0.25)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKjWQ0ZIojUhcOvKoUm2V9pnfZ_A9do8RMlYs4XSnXZgs5HAsh1tfw8WQyx-eS5DGJAY7DewTCAAQKApMBWDUopfP0iYeatEdJYqy0lDbItGSGlZFK4B1Qek4UJr45M0P3TfeeTZl_96Z6ppmcQGMSW7VB9QRfX9tv6-Tho2JUQKhzTc6lz-_VJCNBgPZzWyf1y34AdTUq-b4asrAnPSuEVlyKWSXkFiM36Yxky6z6"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-36 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full pb-8">
+<div class="px-margin pt-space-xs flex flex-col gap-space-md">
+<!-- Exercise Session Top Bar / Header -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary shadow-[0_0_8px_rgba(69,223,164,0.8)]"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">
+            Exercise 1 of 5 • Push Protocol
+          </span>
+</div>
+<button aria-label="Finish Workout" class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-error-container/30 text-error active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase font-semibold">Finish</span>
+</button>
+</div>
+<div class="flex items-baseline justify-between">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Barbell Bench Press</h1>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<!-- Live Session Stats Bar -->
+<div class="grid grid-cols-3 gap-2 mt-1">
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary text-[18px]">timer</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Elapsed</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-normal" id="session-timer">18:42</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-secondary text-[18px] animate-pulse">favorite</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Heart Rate</span>
+<span class="font-label-md text-label-md text-secondary font-semibold tracking-normal">138 bpm</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+<span class="material-symbols-outlined text-primary text-[18px]">fitness_center</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Volume</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tracking-normal">1,840 kg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Target Muscle & Cue Glassmorphic Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container/70 backdrop-blur-md p-3.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">sports_gymnastics</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">Target</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Pectoralis Major &amp; Triceps</span>
+</div>
+<div class="flex items-center gap-3 mt-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">speed</span>
+                Tempo: 3-1-1-0
+              </span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">compress</span>
+                RPE Target: 8.5
+              </span>
+</div>
+</div>
+</div>
+<button aria-label="Exercise Guide" class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">info</span>
+</button>
+</div>
+</div>
+<!-- Current Set Logger Table Card -->
+<div class="flex flex-col rounded-2xl bg-surface-container/90 backdrop-blur-xl p-space-md shadow-xl relative overflow-hidden">
+<!-- Ambient card glow -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Column Headers -->
+<div class="grid grid-cols-12 gap-1 pb-2 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">
+<div class="col-span-2 text-left pl-1">Set</div>
+<div class="col-span-3 text-left">Previous</div>
+<div class="col-span-2">Kg</div>
+<div class="col-span-2">Reps</div>
+<div class="col-span-3 text-right pr-1">Status</div>
+</div>
+<!-- Rows Container -->
+<div class="flex flex-col gap-2">
+<!-- Row 1: Completed Set -->
+<div class="grid grid-cols-12 gap-1 items-center py-2.5 px-2 rounded-xl bg-surface-container-low/60 text-center transition-colors">
+<div class="col-span-2 text-left flex items-center gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">1</span>
+</div>
+<div class="col-span-3 text-left font-body-sm text-body-sm text-on-surface-variant/80">
+            60 kg × 10
+          </div>
+<div class="col-span-2 font-label-md text-label-md font-medium text-on-surface">
+            60
+          </div>
+<div class="col-span-2 font-label-md text-label-md font-medium text-on-surface">
+            10
+          </div>
+<div class="col-span-3 flex justify-end items-center pr-1">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary shadow-[0_0_12px_rgba(69,223,164,0.4)]">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Active Focused Set -->
+<div class="grid grid-cols-12 gap-1 items-center py-3 px-2 rounded-xl bg-surface-container-high shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative">
+<div class="col-span-2 text-left flex flex-col justify-center">
+<div class="flex items-center gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold leading-none">2</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest mt-0.5">Active</span>
+</div>
+<div class="col-span-3 text-left flex flex-col justify-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">65 kg × 8</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">PR Match</span>
+</div>
+<!-- KG Stepper/Input Target -->
+<div class="col-span-2 flex items-center justify-center">
+<div class="w-full py-1.5 rounded-lg bg-surface-container-lowest flex items-center justify-center shadow-inner">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface" id="active-kg">65</span>
+</div>
+</div>
+<!-- Reps Stepper/Input Target -->
+<div class="col-span-2 flex items-center justify-center">
+<div class="w-full py-1.5 rounded-lg bg-surface-container-lowest flex items-center justify-center shadow-inner">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface" id="active-reps">8</span>
+</div>
+</div>
+<!-- Complete Button -->
+<div class="col-span-3 flex justify-end items-center">
+<button class="w-full py-2.5 px-1 rounded-xl bg-primary text-on-primary font-headline-md text-headline-md font-semibold flex items-center justify-center gap-1 shadow-[0_0_18px_rgba(242,202,80,0.35)] active:scale-95 transition-all" id="complete-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Log</span>
+</button>
+</div>
+</div>
+<!-- Row 3: Upcoming / Pending -->
+<div class="grid grid-cols-12 gap-1 items-center py-2.5 px-2 rounded-xl bg-surface-container-low/40 text-center opacity-70">
+<div class="col-span-2 text-left">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">3</span>
+</div>
+<div class="col-span-3 text-left font-body-sm text-body-sm text-on-surface-variant/70">
+            65 kg × 8
+          </div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant">
+            65
+          </div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant">
+            8
+          </div>
+<div class="col-span-3 flex justify-end items-center pr-2">
+<div class="w-7 h-7 rounded-full bg-surface-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[14px]">more_horiz</span>
+</div>
+</div>
+</div>
+<!-- Row 4: Drop Set (Upcoming) -->
+<div class="grid grid-cols-12 gap-1 items-center py-2.5 px-2 rounded-xl bg-surface-container-low/40 text-center opacity-60">
+<div class="col-span-2 text-left flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">4</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Drop</span>
+</div>
+<div class="col-span-3 text-left font-body-sm text-body-sm text-on-surface-variant/70">
+            55 kg × 12
+          </div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant">
+            55
+          </div>
+<div class="col-span-2 font-label-md text-label-md text-on-surface-variant">
+            12
+          </div>
+<div class="col-span-3 flex justify-end items-center pr-2">
+<div class="w-7 h-7 rounded-full bg-surface-variant flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[14px]">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Bottom Action Bar -->
+<div class="flex items-center justify-between pt-3 mt-1">
+<button class="flex items-center gap-1.5 py-1 px-2.5 rounded-lg text-primary hover:bg-primary/10 active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="font-label-sm text-label-sm tracking-wide uppercase font-semibold">Add Set</span>
+</button>
+<button class="flex items-center gap-1 py-1 px-2 text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span class="font-label-sm text-label-sm uppercase">Warmup Calc</span>
+</button>
+</div>
+</div>
+<!-- Gym Utility: Plate Calculator Quick Hint Bar -->
+<div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]">
+<div class="flex items-center gap-2">
+<div class="p-1 rounded-md bg-surface-container-high text-primary">
+<span class="material-symbols-outlined text-[16px]">pie_chart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-bold">Plate Load (Per Side)</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">1× 20 kg • 1× 2.5 kg <span class="text-on-surface-variant text-label-sm font-normal">(20kg Bar)</span></span>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<!-- Visual plates representation -->
+<span class="inline-block w-2.5 h-6 rounded-xs bg-primary/90 shadow-sm" title="20kg"></span>
+<span class="inline-block w-1.5 h-3.5 rounded-xs bg-secondary/80" title="2.5kg"></span>
+</div>
+</div>
+<!-- Prominent Floating Rest Interval Timer Banner -->
+<div class="flex flex-col gap-2 p-3.5 rounded-2xl bg-surface-container-high shadow-[0_12px_32px_rgba(0,0,0,0.6)] relative overflow-hidden">
+<!-- Glow ambient backdrop -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-secondary/10 pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">hourglass_top</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Rest Interval (Rec: 90s)</span>
+</div>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-headline-lg text-headline-lg font-bold text-secondary tracking-tight" id="rest-timer-display">00:48</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">remaining</span>
+</div>
+</div>
+<!-- Quick Timer Controls -->
+<div class="flex items-center gap-1.5">
+<button aria-label="Subtract 15 seconds" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md active:scale-95 transition-transform" id="minus-15" type="button">
+            -15s
+          </button>
+<button aria-label="Add 15 seconds" class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md active:scale-95 transition-transform" id="plus-15" type="button">
+            +15s
+          </button>
+<button aria-label="Skip rest period" class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container text-primary font-label-sm text-label-sm uppercase font-semibold active:scale-95 transition-transform" id="skip-rest" type="button">
+<span class="material-symbols-outlined text-[16px]">fast_forward</span>
+<span>Skip</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Progress Bar -->
+<div class="w-full h-2 rounded-full bg-surface-container-lowest relative overflow-hidden mt-1 shadow-inner">
+<div class="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-300 shadow-[0_0_12px_rgba(69,223,164,0.5)]" id="rest-progress-bar" style="width: 53.3%;"></div>
+</div>
+</div>
+<!-- Bottom Quick Action & Next Exercise Preview -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container/60 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">skip_next</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Next Protocol Up</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Incline Dumbbell Press <span class="text-on-surface-variant font-label-sm font-normal">• 3 Sets</span></span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors text-[20px]">chevron_right</span>
+</div>
+<div class="flex items-center justify-center gap-2 py-1 text-center">
+<button class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase font-medium" type="button">
+<span class="material-symbols-outlined text-[15px]">vital_signs</span>
+<span>Form Guidance &amp; Muscle Activation</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Rest Timer Logic
+    let restSeconds = 48;
+    const totalRest = 90;
+    const timerDisplay = document.getElementById('rest-timer-display');
+    const progressBar = document.getElementById('rest-progress-bar');
+    const plusBtn = document.getElementById('plus-15');
+    const minusBtn = document.getElementById('minus-15');
+    const skipBtn = document.getElementById('skip-rest');
+    const completeBtn = document.getElementById('complete-btn');
+
+    function updateTimerUI() {
+      const mins = Math.floor(restSeconds / 60);
+      const secs = restSeconds % 60;
+      if (timerDisplay) {
+        timerDisplay.textContent = 
+          String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+      if (progressBar) {
+        const percent = Math.min(100, Math.max(0, (restSeconds / totalRest) * 100));
+        progressBar.style.width = percent + '%';
+      }
+    }
+
+    if (plusBtn) {
+      plusBtn.addEventListener('click', function() {
+        restSeconds = Math.min(300, restSeconds + 15);
+        updateTimerUI();
+      });
+    }
+
+    if (minusBtn) {
+      minusBtn.addEventListener('click', function() {
+        restSeconds = Math.max(0, restSeconds - 15);
+        updateTimerUI();
+      });
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', function() {
+        restSeconds = 0;
+        updateTimerUI();
+      });
+    }
+
+    if (completeBtn) {
+      completeBtn.addEventListener('click', function() {
+        // Reset rest timer for the next set interval
+        restSeconds = 90;
+        updateTimerUI();
+        completeBtn.classList.add('scale-95');
+        setTimeout(() => completeBtn.classList.remove('scale-95'), 150);
+      });
+    }
+
+    // Interval ticker for ambient alive feel
+    const interval = setInterval(() => {
+      if (restSeconds > 0) {
+        restSeconds--;
+        updateTimerUI();
+      }
+    }, 1000);
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="text-primary [filter:drop-shadow(0_0_8px_rgba(212,175,55,0.4))]"><div class="pointer-events-auto max-w-md mx-auto h-16 rounded-full bg-surface-container/85 backdrop-blur-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(212,175,55,0.15)] flex items-center justify-around px-space-sm"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="today" href="#"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">Today</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="workouts" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-label-sm text-label-sm mt-0.5">Workouts</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="exercises" href="#"><span class="material-symbols-outlined text-[22px]">sports_gymnastics</span><span class="font-label-sm text-label-sm mt-0.5">Exercises</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="analytics" href="#"><span class="material-symbols-outlined text-[22px]">query_stats</span><span class="font-label-sm text-label-sm mt-0.5">Analytics</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profile</span></a></div></nav></body></html>

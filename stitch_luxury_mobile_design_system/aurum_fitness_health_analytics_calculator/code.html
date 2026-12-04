@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#f2ca50", "on-background": "#e2e3e0", "inverse-surface": "#e2e3e0", "secondary-fixed-dim": "#45dfa4", "on-secondary-fixed-variant": "#005137", "on-primary-fixed-variant": "#574500", "inverse-primary": "#735c00", "on-secondary": "#003825", "on-secondary-fixed": "#002114", "surface-variant": "#333534", "background": "#121413", "surface-tint": "#e9c349", "on-tertiary-container": "#254188", "on-surface": "#e2e3e0", "secondary-container": "#00bd85", "on-primary-container": "#554300", "surface-container": "#1e201f", "surface-dim": "#121413", "tertiary-fixed": "#dbe1ff", "tertiary-fixed-dim": "#b4c5ff", "secondary-fixed": "#68fcbf", "surface-container-low": "#1a1c1b", "on-primary-fixed": "#241a00", "on-secondary-container": "#00452e", "primary-fixed-dim": "#e9c349", "tertiary-container": "#97b0ff", "primary-fixed": "#ffe088", "surface-bright": "#383a38", "on-error-container": "#ffdad6", "surface": "#121413", "on-tertiary": "#082b72", "on-tertiary-fixed-variant": "#27438a", "surface-container-highest": "#333534", "error-container": "#93000a", "outline": "#99907c", "tertiary": "#bfcdff", "surface-container-high": "#282a29", "on-surface-variant": "#d0c5af", "inverse-on-surface": "#2f3130", "on-primary": "#3c2f00", "error": "#ffb4ab", "surface-container-lowest": "#0d0f0e", "outline-variant": "#4d4635", "secondary": "#45dfa4", "primary-container": "#d4af37", "on-tertiary-fixed": "#00174b", "on-error": "#690005" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-lg": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-xl": "2rem" }, fontFamily: { "label-md": ["Space Grotesk"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "headline-xl-mobile": ["Sora"], "headline-md": ["Sora"], "label-sm": ["Space Grotesk"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Sora"], "headline-lg": ["Sora"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "500" }], "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "500" }], "headline-xl-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "500" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "600" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }] } } } }</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#0d0f0e;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased flex flex-col selection:bg-primary-container selection:text-surface-container-lowest"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Aurum Fitness Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UZQu0zOrxaFb9cpCY-ijH91hLdf6teiUd5eK3nILlRthc2fteaWphprntlagcRboavas8hcADTdq-6gFrP1aGnm2tBw9HtGufjDhgSnttOkNuqIdpCmoi-MKlHrw2x9_Ufz0Bc397qGULoZC3WLCANqlHB_521S9NexHX8orPp7MAnmgzsEMtaRoGhRet_lm4EwiI5FEZsI8Nn1HSPsEpsq1oGTAp0WLPrkdsvpE6xxg"/><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase">Aurum</span><span class="font-headline-md text-headline-md font-light text-primary/80 uppercase ml-space-xs">Today</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"><span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span><span class="font-label-sm text-label-sm text-secondary tracking-widest font-semibold">14D</span></div><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="relative flex items-center justify-center p-0.5 rounded-full shadow-[0_0_14px_rgba(212,175,55,0.25)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKjWQ0ZIojUhcOvKoUm2V9pnfZ_A9do8RMlYs4XSnXZgs5HAsh1tfw8WQyx-eS5DGJAY7DewTCAAQKApMBWDUopfP0iYeatEdJYqy0lDbItGSGlZFK4B1Qek4UJr45M0P3TfeeTZl_96Z6ppmcQGMSW7VB9QRfX9tv6-Tho2JUQKhzTc6lz-_VJCNBgPZzWyf1y34AdTUq-b4asrAnPSuEVlyKWSXkFiM36Yxky6z6"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-36 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full px-margin pb-10 gap-space-lg">
+<!-- Header Area -->
+<section class="flex flex-col gap-space-sm pt-2">
+<!-- Local Security Pill Badge -->
+<div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[14px]">shield_with_heart</span>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">Biometric Vault • 100% Local</span>
+</div>
+<!-- Title & Subtext -->
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Health &amp; Lifestyle Metrics</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Track habits without any cloud server dependency.</p>
+</div>
+<!-- Timeframe Filter Carousel -->
+<div class="flex items-center gap-2 mt-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="px-4 py-1.5 rounded-full bg-surface-container text-primary font-label-md text-label-md font-medium shadow-md shadow-primary/10" type="button">
+        Week
+      </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+        Month
+      </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+        Year
+      </button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+        Custom
+      </button>
+</div>
+</section>
+<!-- Weekly Steps Card -->
+<section class="relative rounded-2xl bg-surface-container-low p-5 shadow-xl overflow-hidden flex flex-col gap-5">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">directions_walk</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-medium">Weekly Activity</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Avg: 8,420 steps/day</p>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-label-sm text-label-sm font-semibold">+12.4%</span>
+</div>
+</div>
+<!-- Bar Chart Canvas Container -->
+<div class="relative w-full h-44 flex flex-col justify-end pt-6">
+<!-- 10k Goal Dotted Line -->
+<div class="absolute inset-x-0 top-7 flex items-center justify-between pointer-events-none">
+<div class="w-full h-px bg-primary/30"></div>
+<span class="font-label-sm text-label-sm text-primary pl-2 tracking-widest whitespace-nowrap">10K GOAL</span>
+</div>
+<!-- 5k Target Line -->
+<div class="absolute inset-x-0 top-24 flex items-center justify-between pointer-events-none">
+<div class="w-full h-px bg-surface-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant pl-2 tracking-widest whitespace-nowrap">5K</span>
+</div>
+<!-- 7 Bars Grid -->
+<div class="grid grid-cols-7 gap-2 items-end h-32 relative z-10">
+<!-- Mon (7.1k - Muted) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">7.1k</span>
+<div class="w-full bg-surface-container-high rounded-full transition-all duration-300" style="height: 63%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 font-medium">M</span>
+</div>
+<!-- Tue (9.84k - Glowing Primary Accent) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-secondary font-semibold mb-1.5">9.8k</span>
+<div class="w-full bg-secondary rounded-full shadow-[0_0_12px_rgba(69,223,164,0.35)] transition-all duration-300" style="height: 87%;"></div>
+<span class="font-label-sm text-label-sm text-secondary mt-2 font-bold">T</span>
+</div>
+<!-- Wed (6.85k - Muted) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">6.8k</span>
+<div class="w-full bg-surface-container-high rounded-full transition-all duration-300" style="height: 60%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 font-medium">W</span>
+</div>
+<!-- Thu (11.2k - Apex Neon Mint) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-secondary font-semibold mb-1.5">11.2k</span>
+<div class="w-full bg-secondary rounded-full shadow-[0_0_16px_rgba(69,223,164,0.45)] transition-all duration-300" style="height: 100%;"></div>
+<span class="font-label-sm text-label-sm text-secondary mt-2 font-bold">T</span>
+</div>
+<!-- Fri (7.42k - Muted) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">7.4k</span>
+<div class="w-full bg-surface-container-high rounded-full transition-all duration-300" style="height: 66%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 font-medium">F</span>
+</div>
+<!-- Sat (10.45k - Active Highlight) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-secondary font-semibold mb-1.5">10.4k</span>
+<div class="w-full bg-secondary rounded-full shadow-[0_0_12px_rgba(69,223,164,0.35)] transition-all duration-300" style="height: 93%;"></div>
+<span class="font-label-sm text-label-sm text-secondary mt-2 font-bold">S</span>
+</div>
+<!-- Sun (6.08k - Muted) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1.5">6.0k</span>
+<div class="w-full bg-surface-container-high rounded-full transition-all duration-300" style="height: 54%;"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2 font-medium">S</span>
+</div>
+</div>
+</div>
+</section>
+<!-- BMI & Body Composition Card -->
+<section class="rounded-2xl bg-surface-container-low p-5 shadow-xl flex flex-col gap-4">
+<!-- Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">monitor_weight</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-medium">Body Mass Index</h2>
+</div>
+<div class="px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm uppercase font-semibold">
+        Normal Weight
+      </div>
+</div>
+<!-- Hero Score -->
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl font-bold text-on-surface leading-none">22.4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Optimal metabolic zone (18.5 – 24.9)</span>
+</div>
+<!-- Multi-Zone Spectrum Gauge -->
+<div class="flex flex-col gap-2 mt-1">
+<div class="relative w-full">
+<!-- Pin Marker Indicator -->
+<div class="absolute -top-6 left-[46%] -translate-x-1/2 flex flex-col items-center z-10">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-bold shadow-md">22.4</span>
+<div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[5px] border-t-surface-container-highest"></div>
+</div>
+<!-- Continuous Spectrum Segmented Track -->
+<div class="w-full h-3 rounded-full flex gap-1 overflow-hidden p-0.5 bg-surface-container">
+<!-- Underweight (Blue) -->
+<div class="h-full rounded-l-full bg-tertiary-container" style="width: 25%;"></div>
+<!-- Normal (Neon Emerald) -->
+<div class="h-full bg-secondary shadow-[0_0_8px_rgba(69,223,164,0.4)]" style="width: 35%;"></div>
+<!-- Overweight (Gold) -->
+<div class="h-full bg-primary" style="width: 25%;"></div>
+<!-- Obese (Error Coral) -->
+<div class="h-full rounded-r-full bg-error" style="width: 15%;"></div>
+</div>
+</div>
+<!-- Segment Key Labels -->
+<div class="flex justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span>&lt;18.5</span>
+<span class="text-secondary font-medium">18.5 – 24.9</span>
+<span>25.0 – 29.9</span>
+<span>&gt;30.0</span>
+</div>
+</div>
+<!-- Quick Biometrics Grid -->
+<div class="grid grid-cols-3 gap-2 mt-2">
+<div class="rounded-xl bg-surface-container p-3 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Height</span>
+<span class="font-headline-md text-headline-md text-on-surface mt-1 font-semibold">178 <span class="text-label-md font-label-md font-normal text-on-surface-variant">cm</span></span>
+</div>
+<div class="rounded-xl bg-surface-container p-3 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Weight</span>
+<span class="font-headline-md text-headline-md text-on-surface mt-1 font-semibold">72.0 <span class="text-label-md font-label-md font-normal text-on-surface-variant">kg</span></span>
+</div>
+<div class="rounded-xl bg-surface-container p-3 flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">TDEE</span>
+<span class="material-symbols-outlined text-primary text-[14px]">local_fire_department</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary mt-1 font-semibold">2,350 <span class="text-label-md font-label-md font-normal text-on-surface-variant">kcal</span></span>
+</div>
+</div>
+</section>
+<!-- Hydration Hourly Breakdown & Flask Card -->
+<section class="rounded-2xl bg-surface-container-low p-5 shadow-xl flex flex-col gap-5">
+<!-- Header -->
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">water_drop</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-medium">Hydration Intake</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">500 ml remaining to target</p>
+</div>
+<div class="px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">
+        83% Complete
+      </div>
+</div>
+<!-- Center Display: Minimalist Interactive SVG Hydro Carafe & Figures -->
+<div class="flex items-center justify-around py-1">
+<!-- Water Bottle Specimen SVG Graphic -->
+<div class="relative w-24 h-36 flex items-center justify-center">
+<svg class="w-full h-full drop-shadow-[0_0_12px_rgba(69,223,164,0.25)]" fill="none" viewbox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+<!-- Flask Outer Glass Wall -->
+<rect fill="#333534" height="12" rx="4" width="30" x="35" y="6"></rect>
+<path d="M38 18V26L20 44V136C20 142.627 25.3726 148 32 148H68C74.6274 148 80 142.627 80 136V44L62 26V18H38Z" fill="#1E201F"></path>
+<!-- Water Clip Mask Definition -->
+<defs>
+<clippath id="flask-inner">
+<path d="M38 20V26L22 45V135C22 140.523 26.4772 145 32 145H68C73.5228 145 78 140.523 78 135V45L62 26V20H38Z"></path>
+</clippath>
+<lineargradient id="waterGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#68fcbf"></stop>
+<stop offset="100%" stop-color="#00bd85"></stop>
+</lineargradient>
+</defs>
+<!-- Water Fill Body (~83%) -->
+<g clip-path="url(#flask-inner)">
+<rect fill="url(#waterGrad)" height="106" opacity="0.85" width="70" x="15" y="42"></rect>
+<!-- Water Meniscus Wave -->
+<path d="M15 42 Q 35 38, 50 42 T 85 42 V 55 H 15 Z" fill="#68fcbf" opacity="0.6"></path>
+</g>
+<!-- Glass Highlights -->
+<path d="M26 50 V 132" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity="0.15" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Fluid Metrics Column -->
+<div class="flex flex-col">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-xl text-headline-xl font-bold text-on-surface leading-none" id="water-current-val">2,500</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">ml</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Daily Cap: 3,000 ml</span>
+<!-- Quick Log Action Buttons -->
+<div class="flex items-center gap-2 mt-4">
+<button class="px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-variant text-secondary font-label-md text-label-md font-semibold transition-all active:scale-95 shadow-sm" onclick="logWater(250)" type="button">
+            +250 ml
+          </button>
+<button class="px-3 py-1.5 rounded-full bg-primary hover:bg-primary-fixed text-on-primary font-label-md text-label-md font-semibold transition-all active:scale-95 shadow-sm shadow-primary/20" onclick="logWater(500)" type="button">
+            +500 ml
+          </button>
+</div>
+</div>
+</div>
+<!-- Timeline Horizontal Pills -->
+<div class="flex flex-col gap-2 pt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Log Progression Today</span>
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<div class="px-3 py-2 rounded-xl bg-surface-container flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">08:00</span>
+<span class="font-label-md text-label-md text-secondary font-semibold mt-0.5">500ml</span>
+</div>
+<div class="px-3 py-2 rounded-xl bg-surface-container flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">11:00</span>
+<span class="font-label-md text-label-md text-secondary font-semibold mt-0.5">500ml</span>
+</div>
+<div class="px-3 py-2 rounded-xl bg-surface-container flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">13:30</span>
+<span class="font-label-md text-label-md text-secondary font-semibold mt-0.5">750ml</span>
+</div>
+<div class="px-3 py-2 rounded-xl bg-surface-container flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">16:00</span>
+<span class="font-label-md text-label-md text-secondary font-semibold mt-0.5">500ml</span>
+</div>
+<div class="px-3 py-2 rounded-xl bg-surface-container flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">19:00</span>
+<span class="font-label-md text-label-md text-secondary font-semibold mt-0.5">250ml</span>
+</div>
+<div class="px-3 py-2 rounded-xl bg-surface-container-lowest opacity-75 flex flex-col items-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">21:00</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium mt-0.5">Plan 500</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Metabolic & Macro Quick Breakdown Mini-Banner -->
+<section class="rounded-2xl bg-surface-container-low p-5 shadow-xl flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-medium">Metabolic Precision</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Basal: 1,680 kcal</span>
+</div>
+<!-- Macro Progress Bar Section -->
+<div class="flex flex-col gap-2 mt-1">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Protein Target Allocation</span>
+<span class="font-semibold text-primary">160g <span class="font-normal text-on-surface-variant">/ 180g</span></span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 88%;"></div>
+</div>
+</div>
+<!-- Quick Micro Stats Grid -->
+<div class="grid grid-cols-2 gap-2 mt-1 pt-2">
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Resting BMR</span>
+<p class="font-headline-md text-headline-md text-on-surface font-semibold mt-0.5">1,680</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">bedtime</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Burn</span>
+<p class="font-headline-md text-headline-md text-secondary font-semibold mt-0.5">670</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">fitness_center</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Simple micro-interaction for water addition
+  function logWater(amount) {
+    const el = document.getElementById('water-current-val');
+    if (!el) return;
+    let current = parseInt(el.innerText.replace(/,/g, ''), 10) || 2500;
+    current += amount;
+    el.innerText = current.toLocaleString();
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="text-primary [filter:drop-shadow(0_0_8px_rgba(212,175,55,0.4))]"><div class="pointer-events-auto max-w-md mx-auto h-16 rounded-full bg-surface-container/85 backdrop-blur-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(212,175,55,0.15)] flex items-center justify-around px-space-sm"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="today" href="#"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">Today</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="workouts" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-label-sm text-label-sm mt-0.5">Workouts</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="exercises" href="#"><span class="material-symbols-outlined text-[22px]">sports_gymnastics</span><span class="font-label-sm text-label-sm mt-0.5">Exercises</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="analytics" href="#"><span class="material-symbols-outlined text-[22px]">query_stats</span><span class="font-label-sm text-label-sm mt-0.5">Analytics</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profile</span></a></div></nav></body></html>

@@ -1,0 +1,258 @@
+Gym Management SaaS — Complete Feature List (Module-wise)
+Humne jo gym management software decide kiya hai, woh ek multi-gym SaaS platform hoga. Multiple gym owners apna gym register karke monthly ya yearly subscription par software use kar sakenge. Ismein Web Application (React), Mobile App (Flutter), Backend (FastAPI) aur MySQL database hoga.
+
+Neeche saare decided features module-wise diye hain.
+Module 1: SaaS Admin Panel (Platform Owner)
+Ye panel tumhare liye hoga, jahan se poora SaaS platform manage hoga.
+- [ ] Admin login and authentication
+- [ ] Total registered gyms ka dashboard
+- [ ] Active, inactive aur suspended gyms
+- [ ] Gym owner accounts manage karna
+- [ ] Gym subscriptions monitor karna
+- [ ] Monthly aur yearly subscription plans configure karna
+- [ ] Trial period aur subscription expiry manage karna
+- [ ] Subscription payment status track karna
+- [ ] Platform revenue reports
+- [ ] Gym account suspend/reactivate karna
+- [ ] Platform-level settings aur support management
+Module 2: Gym Registration & Management
+Har gym ka apna isolated account aur dashboard hoga.
+- [ ] Gym owner registration
+- [ ] Gym name, address, phone aur email
+- [ ] Unique gym ID aur gym profile
+- [ ] Gym logo aur profile image
+- [ ] Gym-specific settings
+- [ ] Gym account status management
+- [ ] Multiple gyms ke liye separate data
+- [ ] Multiple branches ka future support
+- [ ] Gym staff ko invite karna
+- [ ] Gym-specific membership plans create karna
+Module 3: SaaS Subscription & Billing
+Ye module tumhare business model ke liye hai — gym owners tumhe software use karne ke liye pay karenge.
+- [ ] Monthly SaaS subscription
+- [ ] Yearly SaaS subscription
+- [ ] Subscription plan selection
+- [ ] Online subscription payments
+- [ ] Subscription renewal
+- [ ] Subscription expiry alerts
+- [ ] Payment history aur invoices
+- [ ] Trial subscription support
+- [ ] Failed payment handling
+- [ ] Expired subscription ke liye access restrictions
+- [ ] Subscription upgrade/downgrade
+- [ ] SaaS billing reports
+Note: Ye billing gym owner se tumhari company ko hone wali payment hai. Gym member ki fees alag module mein manage hogi.
+Module 4: Authentication & User Roles
+- [ ] Secure signup aur login
+- [ ] JWT-based authentication
+- [ ] Access token aur refresh token
+- [ ] Forgot password / reset password
+- [ ] Email verification
+- [ ] Role-based access control
+- [ ] Gym Owner role
+- [ ] Trainer role
+- [ ] Member role
+- [ ] SaaS Admin role
+- [ ] Staff permissions
+- [ ] Logout aur session management
+- [ ] Gym-wise data access restrictions
+Module 5: Member Management
+- [ ] New member registration
+- [ ] Member ID generate karna
+- [ ] Member profile aur photograph
+- [ ] Name, phone, email aur date of birth
+- [ ] Emergency contact
+- [ ] Joining date
+- [ ] Membership plan assignment
+- [ ] Membership start aur expiry date
+- [ ] Active, inactive aur blocked status
+- [ ] Member search aur filters
+- [ ] Member profile update
+- [ ] Member attendance history
+- [ ] Member payment history
+- [ ] Membership renewal
+- [ ] Member account ko mobile app se link karna
+Module 6: Membership Plans
+- [ ] Monthly membership plan
+- [ ] Quarterly membership plan
+- [ ] Half-yearly membership plan
+- [ ] Yearly membership plan
+- [ ] Custom duration plans
+- [ ] Plan pricing set karna
+- [ ] Plan validity define karna
+- [ ] Plan activate/deactivate karna
+- [ ] Member ko plan assign karna
+- [ ] Membership renew karna
+- [ ] Membership expiry track karna
+- [ ] Expired membership status update karna
+- [ ] Membership freeze/cancel management
+Module 7: Fees & Member Payments
+Ye module gym members se collect hone wali fees ke liye hai.
+- [ ] Member ki fees record karna
+- [ ] Cash payment
+- [ ] UPI payment
+- [ ] Online payment gateway integration
+- [ ] Full payment aur partial payment
+- [ ] Pending fees track karna
+- [ ] Outstanding dues calculate karna
+- [ ] Payment receipt generate karna
+- [ ] Payment history
+- [ ] Failed payment records
+- [ ] Refund records
+- [ ] Membership renewal fees
+- [ ] Payment date aur payment method
+- [x] Fees collection reports
+- [ ] Payment confirmation notifications
+Module 8: Attendance Management
+- [ ] Manual attendance marking
+- [ ] QR code-based check-in
+- [ ] Member ke liye unique QR pass
+- [ ] QR scanner interface
+- [ ] Check-in timestamp
+- [ ] Check-out timestamp
+- [ ] Daily attendance list
+- [ ] Member-wise attendance history
+- [x] Daily, weekly aur monthly reports
+- [ ] Duplicate scan prevention
+- [ ] Valid membership check
+- [ ] Expired membership par check-in restriction
+- [ ] Attendance search aur filters
+- [ ] Trainer/owner attendance access permissions
+Module 9: Trainer Management
+- [ ] Trainer registration
+- [ ] Trainer profile
+- [ ] Trainer contact details
+- [ ] Trainer login
+- [ ] Trainer ko members assign karna
+- [ ] Assigned members ki list
+- [ ] Workout plans create karna
+- [ ] Workout plans update karna
+- [ ] Member fitness progress dekhna
+- [ ] Attendance history access
+- [ ] Trainer-specific permissions
+Module 10: Workout Management
+- [x] Exercise library
+- [x] Exercise name aur description
+- [x] Muscle group/category
+- [x] Exercise instructions
+- [x] Workout plans create karna
+- [x] Weekly workout schedule
+- [x] Day-wise exercises
+- [x] Sets aur repetitions
+- [x] Rest time
+- [x] Trainer-to-member workout assignment
+- [x] Member ko assigned workout dikhana
+- [x] Workout completion tracking
+- [x] Workout history
+- [x] Exercise instructions ke liye image/video support
+Module 11: Member Mobile App (Flutter)
+- [ ] Member login/logout
+- [ ] Member profile
+- [ ] Gym details
+- [ ] Membership plan aur expiry status
+- [ ] QR attendance pass
+- [ ] Attendance history
+- [ ] Fees aur payment history
+- [ ] Online fee payment
+- [ ] Payment receipts
+- [ ] Assigned workout plans
+- [ ] Daily workout schedule
+- [ ] Workout completion mark karna
+- [ ] Fitness progress dekhna
+- [ ] Membership expiry reminders
+- [ ] Notifications
+Module 12: Gym Owner Web Dashboard (React)
+- [ ] Dashboard overview
+- [ ] Total members
+- [ ] Active aur expired memberships
+- [ ] Aaj ki attendance
+- [ ] Monthly fees collection
+- [ ] Pending fees
+- [ ] Membership expiry alerts
+- [ ] Recent payments
+- [ ] Member management screens
+- [ ] Membership plan management
+- [ ] Attendance management
+- [ ] Trainer management
+- [x] Workout management
+- [ ] Reports aur analytics
+- [ ] Gym profile/settings
+- [ ] Staff management
+Module 13: Notifications & Reminders
+- [ ] Membership expiry reminder
+- [ ] Pending fees reminder
+- [ ] Successful payment confirmation
+- [ ] Membership renewal notification
+- [ ] Workout assignment notification
+- [ ] Trainer assignment notification
+- [ ] In-app notifications
+- [ ] Email notifications
+- [ ] WhatsApp notifications ke liye future integration
+- [ ] Notification history
+Module 14: Reports & Analytics
+- [ ] Total members report
+- [ ] New registrations report
+- [ ] Active/inactive members report
+- [ ] Membership expiry report
+- [ ] Daily attendance report
+- [ ] Monthly attendance report
+- [ ] Fees collection report
+- [ ] Pending dues report
+- [ ] Payment method-wise report
+- [ ] Membership plan-wise report
+- [ ] Trainer-wise member report
+- [ ] CSV/Excel export
+- [ ] Date-wise report filters
+Module 15: Security, Settings & Infrastructure
+- [ ] Har gym ka data alag rakhna
+- [ ] Backend-side permission checks
+- [ ] Secure password hashing
+- [ ] API input validation
+- [ ] Login rate limiting
+- [ ] Database backups
+- [ ] Error logging
+- [ ] Audit logs for sensitive actions
+- [ ] Environment-based configuration
+- [ ] HTTPS deployment
+- [ ] Database migrations using Alembic
+- [ ] Automated tests
+- [ ] Payment webhook verification
+- [ ] Secure file/image storage
+
+Recommended development priority
+
+Phase 1 — Foundation
+Start here
+Authentication, gym registration, multi-tenancy, MySQL, database models aur permissions.
+
+
+
+
+Phase 2 — Core Gym Operations
+
+Members, membership plans, renewals, fees, payments aur attendance.
+
+
+
+
+Phase 3 — Web Dashboard
+
+Gym owner dashboard, trainer portal, reports aur admin screens.
+
+
+
+
+Phase 4 — Workout & Mobile App
+
+Workout plans, Flutter member app, QR check-in aur fitness progress.
+
+
+
+
+Phase 5 — SaaS Billing & Launch
+
+Monthly/yearly billing, subscription automation, notifications, reports, security testing aur deployment.
+
+
+
+Final scope: Humara product sirf gym ke members aur fees manage karne wala software nahi hoga. Ye ek complete multi-tenant Gym Management SaaS hoga jisme tum apne platform ko manage karoge, gym owners apna business manage karenge, trainers workouts assign karenge aur members mobile app se apni fitness activities access karenge.

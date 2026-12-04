@@ -1,0 +1,484 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/pages/AdminGymDetails.tsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=8c90f76d"; const Fragment = __vite__cjsImport0_react_jsxDevRuntime["Fragment"]; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+var _s = $RefreshSig$(), _s2 = $RefreshSig$(), _s3 = $RefreshSig$();
+import __vite__cjsImport1_react from "/node_modules/.vite/deps/react.js?v=8c90f76d"; const useState = __vite__cjsImport1_react["useState"];
+import { Link, useParams } from "/node_modules/.vite/deps/react-router.js?v=8c90f76d";
+import { AdminError, AdminPagination, useAdminData } from "/src/components/AdminData.tsx?t=1793081475365";
+import { EmptyState, PageTitle, Spinner, Status } from "/src/components/ui.tsx?t=1793081475365";
+const SIZE = 10;
+export default function AdminGymDetails() {
+  _s();
+  const { id = "" } = useParams();
+  return /* @__PURE__ */ jsxDEV(GymDetails, { id }, id, false, {
+    fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+    lineNumber: 11,
+    columnNumber: 10
+  }, this);
+}
+_s(AdminGymDetails, "36YUJfjr2VLxamO3tFGLPos17+s=", false, function() {
+  return [useParams];
+});
+_c = AdminGymDetails;
+function GymDetails({ id }) {
+  _s2();
+  const gym = useAdminData(`/admin/gyms/${id}`);
+  return /* @__PURE__ */ jsxDEV(Fragment, { children: [
+    /* @__PURE__ */ jsxDEV(PageTitle, { eyebrow: "PLATFORM DIRECTORY", title: gym.data?.name ?? "Gym details", description: "Gym information and owner accounts across your platform.", action: /* @__PURE__ */ jsxDEV(Link, { to: "/admin", className: "button secondary", children: "Back to administration" }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 17,
+      columnNumber: 164
+    }, this) }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 17,
+      columnNumber: 5
+    }, this),
+    gym.loading ? /* @__PURE__ */ jsxDEV(Spinner, { label: "Loading gym details…" }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 18,
+      columnNumber: 20
+    }, this) : gym.error ? /* @__PURE__ */ jsxDEV(AdminError, { error: gym.error, retry: gym.retry }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 18,
+      columnNumber: 75
+    }, this) : gym.data && /* @__PURE__ */ jsxDEV(Fragment, { children: [
+      /* @__PURE__ */ jsxDEV("div", { className: "admin-detail-grid", children: [
+        /* @__PURE__ */ jsxDEV("section", { className: "panel admin-detail-panel", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "panel-heading", children: [
+            /* @__PURE__ */ jsxDEV("h2", { children: "Gym information" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 20,
+              columnNumber: 86
+            }, this),
+            /* @__PURE__ */ jsxDEV(Status, { value: gym.data.status }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 20,
+              columnNumber: 110
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 20,
+            columnNumber: 55
+          }, this),
+          /* @__PURE__ */ jsxDEV("dl", { className: "admin-facts", children: [
+            /* @__PURE__ */ jsxDEV("dt", { children: "Gym ID" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 39
+            }, this),
+            /* @__PURE__ */ jsxDEV("dd", { children: [
+              "#",
+              gym.data.id
+            ] }, void 0, true, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 54
+            }, this),
+            /* @__PURE__ */ jsxDEV("dt", { children: "Email" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 77
+            }, this),
+            /* @__PURE__ */ jsxDEV("dd", { children: gym.data.email || "Not provided" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 91
+            }, this),
+            /* @__PURE__ */ jsxDEV("dt", { children: "Phone" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 134
+            }, this),
+            /* @__PURE__ */ jsxDEV("dd", { children: gym.data.phone || "Not provided" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 148
+            }, this),
+            /* @__PURE__ */ jsxDEV("dt", { children: "Address" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 191
+            }, this),
+            /* @__PURE__ */ jsxDEV("dd", { children: gym.data.address || "Not provided" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 21,
+              columnNumber: 207
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 21,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV(Link, { className: "text-link", to: `/admin/audit?gym_id=${id}`, children: "View this gym's audit history" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 22,
+            columnNumber: 11
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 20,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("section", { className: "panel admin-detail-panel", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "panel-heading", children: /* @__PURE__ */ jsxDEV("h2", { children: "Owner details" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 24,
+            columnNumber: 86
+          }, this) }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 24,
+            columnNumber: 55
+          }, this),
+          !gym.data.owners.length ? /* @__PURE__ */ jsxDEV("p", { className: "muted", children: "No owner is assigned to this gym." }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 25,
+            columnNumber: 38
+          }, this) : gym.data.owners.map((owner) => /* @__PURE__ */ jsxDEV("article", { className: "admin-owner", children: [
+            /* @__PURE__ */ jsxDEV("h3", { children: owner.full_name }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 26,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("p", { children: owner.email }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 26,
+              columnNumber: 39
+            }, this),
+            /* @__PURE__ */ jsxDEV("small", { children: [
+              "User #",
+              owner.id
+            ] }, void 0, true, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 26,
+              columnNumber: 59
+            }, this),
+            /* @__PURE__ */ jsxDEV("dl", { className: "admin-facts", children: [
+              /* @__PURE__ */ jsxDEV("dt", { children: "Account" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 41
+              }, this),
+              /* @__PURE__ */ jsxDEV("dd", { children: owner.is_active ? "Active" : "Inactive" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 57
+              }, this),
+              /* @__PURE__ */ jsxDEV("dt", { children: "Email" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 107
+              }, this),
+              /* @__PURE__ */ jsxDEV("dd", { children: owner.is_email_verified ? "Verified" : "Not verified" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 121
+              }, this),
+              /* @__PURE__ */ jsxDEV("dt", { children: "Gym access" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 185
+              }, this),
+              /* @__PURE__ */ jsxDEV("dd", { children: owner.membership_active ? "Active" : "Inactive" }, void 0, false, {
+                fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+                lineNumber: 27,
+                columnNumber: 204
+              }, this)
+            ] }, void 0, true, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 27,
+              columnNumber: 13
+            }, this)
+          ] }, owner.id, true, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 25,
+            columnNumber: 130
+          }, this))
+        ] }, void 0, true, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 24,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 19,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV(GymPlans, { id }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 31,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 18,
+      columnNumber: 140
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+    lineNumber: 16,
+    columnNumber: 10
+  }, this);
+}
+_s2(GymDetails, "bJ/ayishs6mZIzh20OEhRSq+zeU=", false, function() {
+  return [useAdminData];
+});
+_c2 = GymDetails;
+function GymPlans({ id }) {
+  _s3();
+  const [page, setPage] = useState(0);
+  const [search, setSearch] = useState("");
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("");
+  const params = new URLSearchParams({ offset: String(page * SIZE), limit: String(SIZE), q });
+  if (status) params.set("is_active", status);
+  const result = useAdminData(`/admin/gyms/${id}/plans?${params}`);
+  return /* @__PURE__ */ jsxDEV("section", { className: "panel admin-detail-panel", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: "panel-heading", children: [
+      /* @__PURE__ */ jsxDEV("div", { children: [
+        /* @__PURE__ */ jsxDEV("p", { className: "eyebrow", children: "READ-ONLY CATALOG" }, void 0, false, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 45,
+          columnNumber: 41
+        }, this),
+        /* @__PURE__ */ jsxDEV("h2", { children: "Membership plans" }, void 0, false, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 45,
+          columnNumber: 85
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 45,
+        columnNumber: 36
+      }, this),
+      /* @__PURE__ */ jsxDEV("span", { className: "admin-badge", children: "Read-only" }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 45,
+        columnNumber: 116
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 45,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("p", { className: "muted", children: "Pricing and plan changes are managed by the gym owner. Plans remain visible here when a gym is inactive or suspended." }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 46,
+      columnNumber: 5
+    }, this),
+    /* @__PURE__ */ jsxDEV("form", { className: "admin-filters", onSubmit: (event) => {
+      event.preventDefault();
+      setPage(0);
+      setQ(search.trim());
+    }, children: [
+      /* @__PURE__ */ jsxDEV("label", { children: [
+        "Search plans",
+        /* @__PURE__ */ jsxDEV("input", { value: search, maxLength: 100, onChange: (event) => setSearch(event.target.value), placeholder: "Plan name" }, void 0, false, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 48,
+          columnNumber: 26
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 48,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("label", { children: [
+        "Plan status",
+        /* @__PURE__ */ jsxDEV("select", { value: status, onChange: (event) => {
+          setStatus(event.target.value);
+          setPage(0);
+        }, children: [
+          /* @__PURE__ */ jsxDEV("option", { value: "", children: "All plans" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 49,
+            columnNumber: 114
+          }, this),
+          /* @__PURE__ */ jsxDEV("option", { value: "true", children: "Active" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 49,
+            columnNumber: 149
+          }, this),
+          /* @__PURE__ */ jsxDEV("option", { value: "false", children: "Inactive" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 49,
+            columnNumber: 185
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 49,
+          columnNumber: 25
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 49,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("button", { className: "button secondary", type: "submit", children: "Search" }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 50,
+        columnNumber: 7
+      }, this),
+      /* @__PURE__ */ jsxDEV("button", { className: "button ghost", type: "button", onClick: () => {
+        setSearch("");
+        setQ("");
+        setStatus("");
+        setPage(0);
+      }, children: "Clear filters" }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 51,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 47,
+      columnNumber: 5
+    }, this),
+    result.loading ? /* @__PURE__ */ jsxDEV(Spinner, { label: "Loading membership plans…" }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 53,
+      columnNumber: 23
+    }, this) : result.error ? /* @__PURE__ */ jsxDEV(AdminError, { error: result.error, retry: result.retry }, void 0, false, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 53,
+      columnNumber: 86
+    }, this) : result.data && /* @__PURE__ */ jsxDEV(Fragment, { children: [
+      !result.data.items.length ? /* @__PURE__ */ jsxDEV(EmptyState, { title: "No plans found.", children: "No membership plans match these filters." }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 54,
+        columnNumber: 36
+      }, this) : /* @__PURE__ */ jsxDEV("div", { className: "table-scroll", children: /* @__PURE__ */ jsxDEV("table", { children: [
+        /* @__PURE__ */ jsxDEV("thead", { children: /* @__PURE__ */ jsxDEV("tr", { children: [
+          /* @__PURE__ */ jsxDEV("th", { children: "Plan" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 54,
+            columnNumber: 176
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Price" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 54,
+            columnNumber: 189
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Duration" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 54,
+            columnNumber: 203
+          }, this),
+          /* @__PURE__ */ jsxDEV("th", { children: "Status" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 54,
+            columnNumber: 220
+          }, this)
+        ] }, void 0, true, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 54,
+          columnNumber: 172
+        }, this) }, void 0, false, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 54,
+          columnNumber: 165
+        }, this),
+        /* @__PURE__ */ jsxDEV("tbody", { children: result.data.items.map((plan) => /* @__PURE__ */ jsxDEV("tr", { children: [
+          /* @__PURE__ */ jsxDEV("td", { children: [
+            /* @__PURE__ */ jsxDEV("strong", { children: plan.name }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 55,
+              columnNumber: 64
+            }, this),
+            /* @__PURE__ */ jsxDEV("small", { className: "admin-description", children: plan.description || "No description" }, void 0, false, {
+              fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+              lineNumber: 55,
+              columnNumber: 92
+            }, this)
+          ] }, void 0, true, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 55,
+            columnNumber: 60
+          }, this),
+          /* @__PURE__ */ jsxDEV("td", { children: new Intl.NumberFormat("en-IN", { style: "currency", currency: plan.currency }).format(Number(plan.price)) }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 55,
+            columnNumber: 180
+          }, this),
+          /* @__PURE__ */ jsxDEV("td", { children: [
+            plan.duration_value,
+            " ",
+            plan.duration_unit === "months" ? "calendar months" : "days"
+          ] }, void 0, true, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 55,
+            columnNumber: 296
+          }, this),
+          /* @__PURE__ */ jsxDEV("td", { children: /* @__PURE__ */ jsxDEV(Status, { value: plan.is_active ? "active" : "inactive" }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 55,
+            columnNumber: 393
+          }, this) }, void 0, false, {
+            fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+            lineNumber: 55,
+            columnNumber: 389
+          }, this)
+        ] }, plan.id, true, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 55,
+          columnNumber: 42
+        }, this)) }, void 0, false, {
+          fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+          lineNumber: 54,
+          columnNumber: 248
+        }, this)
+      ] }, void 0, true, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 54,
+        columnNumber: 158
+      }, this) }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 54,
+        columnNumber: 128
+      }, this),
+      /* @__PURE__ */ jsxDEV(AdminPagination, { page, total: result.data.total, size: SIZE, onPage: setPage }, void 0, false, {
+        fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+        lineNumber: 57,
+        columnNumber: 7
+      }, this)
+    ] }, void 0, true, {
+      fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+      lineNumber: 53,
+      columnNumber: 160
+    }, this)
+  ] }, void 0, true, {
+    fileName: "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx",
+    lineNumber: 44,
+    columnNumber: 10
+  }, this);
+}
+_s3(GymPlans, "+bisywl54mciFnNpgJoI8bq2jgU=", false, function() {
+  return [useAdminData];
+});
+_c3 = GymPlans;
+var _c, _c2, _c3;
+$RefreshReg$(_c, "AdminGymDetails");
+$RefreshReg$(_c2, "GymDetails");
+$RefreshReg$(_c3, "GymPlans");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) {
+  return RefreshRuntime.register(type, "C:/gym-saas/frontend/src/pages/AdminGymDetails.tsx " + id);
+}
+function $RefreshSig$() {
+  return RefreshRuntime.createSignatureFunctionForTransform();
+}
+
+//# sourceMappingURL=data:application/json;base64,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QixNQUFZLE9BQU9vQyxPQUFPaEMsS0FBS2tELE9BQU8sTUFBTXpELE1BQU0sUUFBUTJCLFdBQTNFO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUFBbUY7QUFBQSxTQUpzRTtBQUFBO0FBQUE7QUFBQTtBQUFBLFdBSzNKO0FBQUEsT0FkSztBQUFBO0FBQUE7QUFBQTtBQUFBLFNBZVA7QUFDRjtBQUFDRixJQXhCUUQsVUFBUTtBQUFBLFVBT0E3QixZQUFZO0FBQUE7QUFBQSxNQVBwQjZCO0FBQVEsSUFBQWtDLElBQUFDLEtBQUFDO0FBQUEsYUFBQUYsSUFBQTtBQUFBLGFBQUFDLEtBQUE7QUFBQSxhQUFBQyxLQUFBIiwibmFtZXMiOlsidXNlU3RhdGUiLCJMaW5rIiwidXNlUGFyYW1zIiwiQWRtaW5FcnJvciIsIkFkbWluUGFnaW5hdGlvbiIsInVzZUFkbWluRGF0YSIsIkVtcHR5U3RhdGUiLCJQYWdlVGl0bGUiLCJTcGlubmVyIiwiU3RhdHVzIiwiU0laRSIsIkFkbWluR3ltRGV0YWlscyIsIl9zIiwiaWQiLCJHeW1EZXRhaWxzIiwiX3MyIiwiZ3ltIiwiZGF0YSIsIm5hbWUiLCJsb2FkaW5nIiwiZXJyb3IiLCJyZXRyeSIsInN0YXR1cyIsImVtYWlsIiwicGhvbmUiLCJhZGRyZXNzIiwib3duZXJzIiwibGVuZ3RoIiwibWFwIiwib3duZXIiLCJmdWxsX25hbWUiLCJpc19hY3RpdmUiLCJpc19lbWFpbF92ZXJpZmllZCIsIm1lbWJlcnNoaXBfYWN0aXZlIiwiR3ltUGxhbnMiLCJfczMiLCJwYWdlIiwic2V0UGFnZSIsInNlYXJjaCIsInNldFNlYXJjaCIsInEiLCJzZXRRIiwic2V0U3RhdHVzIiwicGFyYW1zIiwiVVJMU2VhcmNoUGFyYW1zIiwib2Zmc2V0IiwiU3RyaW5nIiwibGltaXQiLCJzZXQiLCJyZXN1bHQiLCJldmVudCIsInByZXZlbnREZWZhdWx0IiwidHJpbSIsInRhcmdldCIsInZhbHVlIiwiaXRlbXMiLCJwbGFuIiwiZGVzY3JpcHRpb24iLCJJbnRsIiwiTnVtYmVyRm9ybWF0Iiwic3R5bGUiLCJjdXJyZW5jeSIsImZvcm1hdCIsIk51bWJlciIsInByaWNlIiwiZHVyYXRpb25fdmFsdWUiLCJkdXJhdGlvbl91bml0IiwidG90YWwiLCJfYyIsIl9jMiIsIl9jMyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJBZG1pbkd5bURldGFpbHMudHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZVN0YXRlIH0gZnJvbSAncmVhY3QnXG5pbXBvcnQgeyBMaW5rLCB1c2VQYXJhbXMgfSBmcm9tICdyZWFjdC1yb3V0ZXInXG5pbXBvcnQgeyBBZG1pbkVycm9yLCBBZG1pblBhZ2luYXRpb24sIHVzZUFkbWluRGF0YSB9IGZyb20gJy4uL2NvbXBvbmVudHMvQWRtaW5EYXRhJ1xuaW1wb3J0IHsgRW1wdHlTdGF0ZSwgUGFnZVRpdGxlLCBTcGlubmVyLCBTdGF0dXMgfSBmcm9tICcuLi9jb21wb25lbnRzL3VpJ1xuaW1wb3J0IHR5cGUgeyBBZG1pbkd5bSwgUGxhbkxpc3QgfSBmcm9tICcuLi9saWIvdHlwZXMnXG5cbmNvbnN0IFNJWkUgPSAxMFxuXG5leHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBBZG1pbkd5bURldGFpbHMoKSB7XG4gIGNvbnN0IHsgaWQgPSAnJyB9ID0gdXNlUGFyYW1zKClcbiAgcmV0dXJuIDxHeW1EZXRhaWxzIGtleT17aWR9IGlkPXtpZH0gLz5cbn1cblxuZnVuY3Rpb24gR3ltRGV0YWlscyh7IGlkIH06IHsgaWQ6IHN0cmluZyB9KSB7XG4gIGNvbnN0IGd5bSA9IHVzZUFkbWluRGF0YTxBZG1pbkd5bT4oYC9hZG1pbi9neW1zLyR7aWR9YClcbiAgcmV0dXJuIDw+XG4gICAgPFBhZ2VUaXRsZSBleWVicm93PVwiUExBVEZPUk0gRElSRUNUT1JZXCIgdGl0bGU9e2d5bS5kYXRhPy5uYW1lID8/ICdHeW0gZGV0YWlscyd9IGRlc2NyaXB0aW9uPVwiR3ltIGluZm9ybWF0aW9uIGFuZCBvd25lciBhY2NvdW50cyBhY3Jvc3MgeW91ciBwbGF0Zm9ybS5cIiBhY3Rpb249ezxMaW5rIHRvPVwiL2FkbWluXCIgY2xhc3NOYW1lPVwiYnV0dG9uIHNlY29uZGFyeVwiPkJhY2sgdG8gYWRtaW5pc3RyYXRpb248L0xpbms+fSAvPlxuICAgIHtneW0ubG9hZGluZyA/IDxTcGlubmVyIGxhYmVsPVwiTG9hZGluZyBneW0gZGV0YWlsc+KAplwiIC8+IDogZ3ltLmVycm9yID8gPEFkbWluRXJyb3IgZXJyb3I9e2d5bS5lcnJvcn0gcmV0cnk9e2d5bS5yZXRyeX0gLz4gOiBneW0uZGF0YSAmJiA8PlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJhZG1pbi1kZXRhaWwtZ3JpZFwiPlxuICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJwYW5lbCBhZG1pbi1kZXRhaWwtcGFuZWxcIj48ZGl2IGNsYXNzTmFtZT1cInBhbmVsLWhlYWRpbmdcIj48aDI+R3ltIGluZm9ybWF0aW9uPC9oMj48U3RhdHVzIHZhbHVlPXtneW0uZGF0YS5zdGF0dXN9IC8+PC9kaXY+XG4gICAgICAgICAgPGRsIGNsYXNzTmFtZT1cImFkbWluLWZhY3RzXCI+PGR0Pkd5bSBJRDwvZHQ+PGRkPiN7Z3ltLmRhdGEuaWR9PC9kZD48ZHQ+RW1haWw8L2R0PjxkZD57Z3ltLmRhdGEuZW1haWwgfHwgJ05vdCBwcm92aWRlZCd9PC9kZD48ZHQ+UGhvbmU8L2R0PjxkZD57Z3ltLmRhdGEucGhvbmUgfHwgJ05vdCBwcm92aWRlZCd9PC9kZD48ZHQ+QWRkcmVzczwvZHQ+PGRkPntneW0uZGF0YS5hZGRyZXNzIHx8ICdOb3QgcHJvdmlkZWQnfTwvZGQ+PC9kbD5cbiAgICAgICAgICA8TGluayBjbGFzc05hbWU9XCJ0ZXh0LWxpbmtcIiB0bz17YC9hZG1pbi9hdWRpdD9neW1faWQ9JHtpZH1gfT5WaWV3IHRoaXMgZ3ltJ3MgYXVkaXQgaGlzdG9yeTwvTGluaz5cbiAgICAgICAgPC9zZWN0aW9uPlxuICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJwYW5lbCBhZG1pbi1kZXRhaWwtcGFuZWxcIj48ZGl2IGNsYXNzTmFtZT1cInBhbmVsLWhlYWRpbmdcIj48aDI+T3duZXIgZGV0YWlsczwvaDI+PC9kaXY+XG4gICAgICAgICAgeyFneW0uZGF0YS5vd25lcnMubGVuZ3RoID8gPHAgY2xhc3NOYW1lPVwibXV0ZWRcIj5ObyBvd25lciBpcyBhc3NpZ25lZCB0byB0aGlzIGd5bS48L3A+IDogZ3ltLmRhdGEub3duZXJzLm1hcChvd25lciA9PiA8YXJ0aWNsZSBjbGFzc05hbWU9XCJhZG1pbi1vd25lclwiIGtleT17b3duZXIuaWR9PlxuICAgICAgICAgICAgPGgzPntvd25lci5mdWxsX25hbWV9PC9oMz48cD57b3duZXIuZW1haWx9PC9wPjxzbWFsbD5Vc2VyICN7b3duZXIuaWR9PC9zbWFsbD5cbiAgICAgICAgICAgIDxkbCBjbGFzc05hbWU9XCJhZG1pbi1mYWN0c1wiPjxkdD5BY2NvdW50PC9kdD48ZGQ+e293bmVyLmlzX2FjdGl2ZSA/ICdBY3RpdmUnIDogJ0luYWN0aXZlJ308L2RkPjxkdD5FbWFpbDwvZHQ+PGRkPntvd25lci5pc19lbWFpbF92ZXJpZmllZCA/ICdWZXJpZmllZCcgOiAnTm90IHZlcmlmaWVkJ308L2RkPjxkdD5HeW0gYWNjZXNzPC9kdD48ZGQ+e293bmVyLm1lbWJlcnNoaXBfYWN0aXZlID8gJ0FjdGl2ZScgOiAnSW5hY3RpdmUnfTwvZGQ+PC9kbD5cbiAgICAgICAgICA8L2FydGljbGU+KX1cbiAgICAgICAgPC9zZWN0aW9uPlxuICAgICAgPC9kaXY+XG4gICAgICA8R3ltUGxhbnMgaWQ9e2lkfSAvPlxuICAgIDwvPn1cbiAgPC8+XG59XG5cbmZ1bmN0aW9uIEd5bVBsYW5zKHsgaWQgfTogeyBpZDogc3RyaW5nIH0pIHtcbiAgY29uc3QgW3BhZ2UsIHNldFBhZ2VdID0gdXNlU3RhdGUoMClcbiAgY29uc3QgW3NlYXJjaCwgc2V0U2VhcmNoXSA9IHVzZVN0YXRlKCcnKVxuICBjb25zdCBbcSwgc2V0UV0gPSB1c2VTdGF0ZSgnJylcbiAgY29uc3QgW3N0YXR1cywgc2V0U3RhdHVzXSA9IHVzZVN0YXRlKCcnKVxuICBjb25zdCBwYXJhbXMgPSBuZXcgVVJMU2VhcmNoUGFyYW1zKHsgb2Zmc2V0OiBTdHJpbmcocGFnZSAqIFNJWkUpLCBsaW1pdDogU3RyaW5nKFNJWkUpLCBxIH0pXG4gIGlmIChzdGF0dXMpIHBhcmFtcy5zZXQoJ2lzX2FjdGl2ZScsIHN0YXR1cylcbiAgY29uc3QgcmVzdWx0ID0gdXNlQWRtaW5EYXRhPFBsYW5MaXN0PihgL2FkbWluL2d5bXMvJHtpZH0vcGxhbnM/JHtwYXJhbXN9YClcbiAgcmV0dXJuIDxzZWN0aW9uIGNsYXNzTmFtZT1cInBhbmVsIGFkbWluLWRldGFpbC1wYW5lbFwiPlxuICAgIDxkaXYgY2xhc3NOYW1lPVwicGFuZWwtaGVhZGluZ1wiPjxkaXY+PHAgY2xhc3NOYW1lPVwiZXllYnJvd1wiPlJFQUQtT05MWSBDQVRBTE9HPC9wPjxoMj5NZW1iZXJzaGlwIHBsYW5zPC9oMj48L2Rpdj48c3BhbiBjbGFzc05hbWU9XCJhZG1pbi1iYWRnZVwiPlJlYWQtb25seTwvc3Bhbj48L2Rpdj5cbiAgICA8cCBjbGFzc05hbWU9XCJtdXRlZFwiPlByaWNpbmcgYW5kIHBsYW4gY2hhbmdlcyBhcmUgbWFuYWdlZCBieSB0aGUgZ3ltIG93bmVyLiBQbGFucyByZW1haW4gdmlzaWJsZSBoZXJlIHdoZW4gYSBneW0gaXMgaW5hY3RpdmUgb3Igc3VzcGVuZGVkLjwvcD5cbiAgICA8Zm9ybSBjbGFzc05hbWU9XCJhZG1pbi1maWx0ZXJzXCIgb25TdWJtaXQ9e2V2ZW50ID0+IHsgZXZlbnQucHJldmVudERlZmF1bHQoKTsgc2V0UGFnZSgwKTsgc2V0UShzZWFyY2gudHJpbSgpKSB9fT5cbiAgICAgIDxsYWJlbD5TZWFyY2ggcGxhbnM8aW5wdXQgdmFsdWU9e3NlYXJjaH0gbWF4TGVuZ3RoPXsxMDB9IG9uQ2hhbmdlPXtldmVudCA9PiBzZXRTZWFyY2goZXZlbnQudGFyZ2V0LnZhbHVlKX0gcGxhY2Vob2xkZXI9XCJQbGFuIG5hbWVcIiAvPjwvbGFiZWw+XG4gICAgICA8bGFiZWw+UGxhbiBzdGF0dXM8c2VsZWN0IHZhbHVlPXtzdGF0dXN9IG9uQ2hhbmdlPXtldmVudCA9PiB7IHNldFN0YXR1cyhldmVudC50YXJnZXQudmFsdWUpOyBzZXRQYWdlKDApIH19PjxvcHRpb24gdmFsdWU9XCJcIj5BbGwgcGxhbnM8L29wdGlvbj48b3B0aW9uIHZhbHVlPVwidHJ1ZVwiPkFjdGl2ZTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9XCJmYWxzZVwiPkluYWN0aXZlPC9vcHRpb24+PC9zZWxlY3Q+PC9sYWJlbD5cbiAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwiYnV0dG9uIHNlY29uZGFyeVwiIHR5cGU9XCJzdWJtaXRcIj5TZWFyY2g8L2J1dHRvbj5cbiAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwiYnV0dG9uIGdob3N0XCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9eygpID0+IHtzZXRTZWFyY2goJycpOyBzZXRRKCcnKTsgc2V0U3RhdHVzKCcnKTsgc2V0UGFnZSgwKX19PkNsZWFyIGZpbHRlcnM8L2J1dHRvbj5cbiAgICA8L2Zvcm0+XG4gICAge3Jlc3VsdC5sb2FkaW5nID8gPFNwaW5uZXIgbGFiZWw9XCJMb2FkaW5nIG1lbWJlcnNoaXAgcGxhbnPigKZcIiAvPiA6IHJlc3VsdC5lcnJvciA/IDxBZG1pbkVycm9yIGVycm9yPXtyZXN1bHQuZXJyb3J9IHJldHJ5PXtyZXN1bHQucmV0cnl9IC8+IDogcmVzdWx0LmRhdGEgJiYgPD5cbiAgICAgIHshcmVzdWx0LmRhdGEuaXRlbXMubGVuZ3RoID8gPEVtcHR5U3RhdGUgdGl0bGU9XCJObyBwbGFucyBmb3VuZC5cIj5ObyBtZW1iZXJzaGlwIHBsYW5zIG1hdGNoIHRoZXNlIGZpbHRlcnMuPC9FbXB0eVN0YXRlPiA6IDxkaXYgY2xhc3NOYW1lPVwidGFibGUtc2Nyb2xsXCI+PHRhYmxlPjx0aGVhZD48dHI+PHRoPlBsYW48L3RoPjx0aD5QcmljZTwvdGg+PHRoPkR1cmF0aW9uPC90aD48dGg+U3RhdHVzPC90aD48L3RyPjwvdGhlYWQ+PHRib2R5PlxuICAgICAgICB7cmVzdWx0LmRhdGEuaXRlbXMubWFwKHBsYW4gPT4gPHRyIGtleT17cGxhbi5pZH0+PHRkPjxzdHJvbmc+e3BsYW4ubmFtZX08L3N0cm9uZz48c21hbGwgY2xhc3NOYW1lPVwiYWRtaW4tZGVzY3JpcHRpb25cIj57cGxhbi5kZXNjcmlwdGlvbiB8fCAnTm8gZGVzY3JpcHRpb24nfTwvc21hbGw+PC90ZD48dGQ+e25ldyBJbnRsLk51bWJlckZvcm1hdCgnZW4tSU4nLCB7c3R5bGU6ICdjdXJyZW5jeScsIGN1cnJlbmN5OiBwbGFuLmN1cnJlbmN5fSkuZm9ybWF0KE51bWJlcihwbGFuLnByaWNlKSl9PC90ZD48dGQ+e3BsYW4uZHVyYXRpb25fdmFsdWV9IHtwbGFuLmR1cmF0aW9uX3VuaXQgPT09ICdtb250aHMnID8gJ2NhbGVuZGFyIG1vbnRocycgOiAnZGF5cyd9PC90ZD48dGQ+PFN0YXR1cyB2YWx1ZT17cGxhbi5pc19hY3RpdmUgPyAnYWN0aXZlJyA6ICdpbmFjdGl2ZSd9IC8+PC90ZD48L3RyPil9XG4gICAgICA8L3Rib2R5PjwvdGFibGU+PC9kaXY+fVxuICAgICAgPEFkbWluUGFnaW5hdGlvbiBwYWdlPXtwYWdlfSB0b3RhbD17cmVzdWx0LmRhdGEudG90YWx9IHNpemU9e1NJWkV9IG9uUGFnZT17c2V0UGFnZX0gLz5cbiAgICA8Lz59XG4gIDwvc2VjdGlvbj5cbn1cbiJdLCJmaWxlIjoiQzovZ3ltLXNhYXMvZnJvbnRlbmQvc3JjL3BhZ2VzL0FkbWluR3ltRGV0YWlscy50c3gifQ==

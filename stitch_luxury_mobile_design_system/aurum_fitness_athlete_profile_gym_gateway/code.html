@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#f2ca50", "on-background": "#e2e3e0", "inverse-surface": "#e2e3e0", "secondary-fixed-dim": "#45dfa4", "on-secondary-fixed-variant": "#005137", "on-primary-fixed-variant": "#574500", "inverse-primary": "#735c00", "on-secondary": "#003825", "on-secondary-fixed": "#002114", "surface-variant": "#333534", "background": "#121413", "surface-tint": "#e9c349", "on-tertiary-container": "#254188", "on-surface": "#e2e3e0", "secondary-container": "#00bd85", "on-primary-container": "#554300", "surface-container": "#1e201f", "surface-dim": "#121413", "tertiary-fixed": "#dbe1ff", "tertiary-fixed-dim": "#b4c5ff", "secondary-fixed": "#68fcbf", "surface-container-low": "#1a1c1b", "on-primary-fixed": "#241a00", "on-secondary-container": "#00452e", "primary-fixed-dim": "#e9c349", "tertiary-container": "#97b0ff", "primary-fixed": "#ffe088", "surface-bright": "#383a38", "on-error-container": "#ffdad6", "surface": "#121413", "on-tertiary": "#082b72", "on-tertiary-fixed-variant": "#27438a", "surface-container-highest": "#333534", "error-container": "#93000a", "outline": "#99907c", "tertiary": "#bfcdff", "surface-container-high": "#282a29", "on-surface-variant": "#d0c5af", "inverse-on-surface": "#2f3130", "on-primary": "#3c2f00", "error": "#ffb4ab", "surface-container-lowest": "#0d0f0e", "outline-variant": "#4d4635", "secondary": "#45dfa4", "primary-container": "#d4af37", "on-tertiary-fixed": "#00174b", "on-error": "#690005" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-lg": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-xl": "2rem" }, fontFamily: { "label-md": ["Space Grotesk"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Space Grotesk"], "headline-xl-mobile": ["Sora"], "headline-md": ["Sora"], "label-sm": ["Space Grotesk"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Sora"], "headline-lg": ["Sora"] }, fontSize: { "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.06em", fontWeight: "500" }], "body-md": ["15px", { lineHeight: "22px", fontWeight: "400" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.04em", fontWeight: "500" }], "headline-xl-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "600" }], "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "500" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "600" }], "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }], "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-xl": ["40px", { lineHeight: "48px", letterSpacing: "-0.03em", fontWeight: "600" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "600" }] } } } }</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#0d0f0e;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2.5rem);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased flex flex-col selection:bg-primary-container selection:text-surface-container-lowest"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Aurum Fitness Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UZQu0zOrxaFb9cpCY-ijH91hLdf6teiUd5eK3nILlRthc2fteaWphprntlagcRboavas8hcADTdq-6gFrP1aGnm2tBw9HtGufjDhgSnttOkNuqIdpCmoi-MKlHrw2x9_Ufz0Bc397qGULoZC3WLCANqlHB_521S9NexHX8orPp7MAnmgzsEMtaRoGhRet_lm4EwiI5FEZsI8Nn1HSPsEpsq1oGTAp0WLPrkdsvpE6xxg"/><span class="font-headline-md text-headline-md tracking-tight text-on-surface uppercase">Aurum</span><span class="font-headline-md text-headline-md font-light text-primary/80 uppercase ml-space-xs">Today</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"><span class="material-symbols-outlined text-secondary text-[16px]">local_fire_department</span><span class="font-label-sm text-label-sm text-secondary tracking-widest font-semibold">14D</span></div><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="relative flex items-center justify-center p-0.5 rounded-full shadow-[0_0_14px_rgba(212,175,55,0.25)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKjWQ0ZIojUhcOvKoUm2V9pnfZ_A9do8RMlYs4XSnXZgs5HAsh1tfw8WQyx-eS5DGJAY7DewTCAAQKApMBWDUopfP0iYeatEdJYqy0lDbItGSGlZFK4B1Qek4UJr45M0P3TfeeTZl_96Z6ppmcQGMSW7VB9QRfX9tv6-Tho2JUQKhzTc6lz-_VJCNBgPZzWyf1y34AdTUq-b4asrAnPSuEVlyKWSXkFiM36Yxky6z6"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-36 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full px-margin pb-10 space-y-space-lg">
+<!-- Interactive Toast Notification Element -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px] flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-container-high shadow-[0_12px_32px_rgba(0,0,0,0.8)]" id="toast">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface tracking-wider" id="toast-text">SAVED TO BIOMETRIC VAULT</span>
+</div>
+<!-- Profile Header Card -->
+<div class="relative flex flex-col items-center pt-space-md pb-space-lg px-space-md rounded-2xl bg-surface-container-low shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+<!-- Quick Access Actions Floating Top Right -->
+<div class="absolute top-space-md right-space-md flex items-center gap-space-xs">
+<button aria-label="Share Athlete Dossier" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-95 shadow-sm" onclick="showFeedback('PROFILE DOSSIER READY FOR EXPORT')">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button aria-label="Athlete Settings" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-95 shadow-sm" onclick="showFeedback('SYNCHRONIZED CLIENT ENGINE')">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Centered Avatar Frame with Ambient Aurum Luminescence -->
+<div class="relative mt-space-xs mb-space-md">
+<!-- Glow Pod -->
+<div class="absolute inset-0 rounded-full bg-primary/20 blur-xl"></div>
+<!-- Luxury Dual-Ring Profile Boundary -->
+<div class="relative p-1 rounded-full bg-gradient-to-tr from-primary via-primary/30 to-primary/80 shadow-[0_0_24px_rgba(212,175,55,0.25)]">
+<div class="p-0.5 rounded-full bg-surface-container-lowest">
+<img class="w-24 h-24 rounded-full object-cover" data-alt="Close-up portrait of athletic male Alex Morgan with defined bone structure, wearing tailored matte-black high-performance athletic apparel, soft directional cinematic studio rim lighting with warm aurum gold tones, deep obsidian background, hyper-realistic, elegant luxury sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcJmzLy_7kXp2rY9IiUCYsaPwGWGzJsEXefHrU1GJgMwmRBJeeaaO3J7ZkUIqODwNw5O7eJxek7Babn6oDoLWSNx0prr_WSgFxpEPFisWF_t9f9TtCopTBR7iVICOsYdmhPSgP1yvzwqczf0k6P-Qi6FNWDmdR-1iv4OmbmkRy_RGiI1jHwq_alyvMFlWnWg1fEb9H1rt4-A6oQRWL2Mp9nglg5S6Aad8SLMdUF7_Y"/>
+</div>
+</div>
+<!-- Level Badge Micro Anchor -->
+<div class="absolute -bottom-1.5 right-1 px-2 py-0.5 rounded-full bg-primary text-surface-container-lowest shadow-[0_2px_10px_rgba(212,175,55,0.5)] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-sm text-label-sm tracking-wider font-bold">LVL 4</span>
+</div>
+</div>
+<!-- Athlete Identity Details -->
+<h1 class="font-headline-md text-headline-md text-on-surface text-center tracking-tight">Alex Morgan</h1>
+<div class="flex items-center gap-1.5 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wide">Independent Athlete</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-md text-label-md text-primary tracking-wide">Prime Tier</span>
+</div>
+<div class="mt-space-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high shadow-inner">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest uppercase">AURUM PROTOCOL • ACTIVE PROPHET</span>
+</div>
+</div>
+<!-- Lifetime Achievements Statistics Ribbon -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Stat 1: Workouts -->
+<div class="flex flex-col items-center justify-center py-space-md px-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)]">
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">42</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-0.5">Workouts</span>
+<span class="font-label-sm text-[9px] text-secondary mt-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">trending_up</span> +3 this wk
+      </span>
+</div>
+<!-- Stat 2: Steps -->
+<div class="flex flex-col items-center justify-center py-space-md px-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)]">
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">248<span class="text-label-md">.5k</span></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-0.5">Steps</span>
+<span class="font-label-sm text-[9px] text-primary/80 mt-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">verified</span> 98% Pace
+      </span>
+</div>
+<!-- Stat 3: Active Days -->
+<div class="flex flex-col items-center justify-center py-space-md px-2 rounded-xl bg-surface-container-low shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)]">
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">18</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mt-0.5">Active Days</span>
+<span class="font-label-sm text-[9px] text-secondary mt-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[10px]">local_fire_department</span> Streak
+      </span>
+</div>
+</div>
+<!-- THE SAAS UPGRADE CARD: Standout Star Feature (Partner Gym Gateway) -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#181d1a] to-surface-container-lowest p-5 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.9),0_0_32px_rgba(212,175,55,0.1)]">
+<!-- Specular Aurum Rim Glow Element -->
+<div class="absolute -top-16 -right-16 w-36 h-36 rounded-full bg-primary/15 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-16 -left-16 w-36 h-36 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<!-- Micro Carbon Pattern Simulation -->
+<div class="absolute inset-0 bg-[radial-gradient(#2a312d_1px,transparent_1px)] [background-size:12px_12px] opacity-25 pointer-events-none"></div>
+<div class="relative flex flex-col space-y-space-md">
+<!-- Header Badge and Gym Hologram Graphic -->
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary shadow-[inset_0_1px_2px_rgba(212,175,55,0.2)]">
+<span class="material-symbols-outlined text-[14px]">corporate_fare</span>
+<span class="font-label-sm text-label-sm tracking-widest font-semibold uppercase">PARTNER GYM INTEGRATION</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary shadow-[0_0_12px_rgba(212,175,55,0.3)]">
+<span class="material-symbols-outlined text-[18px]">nfc</span>
+</div>
+</div>
+<!-- Main Headline & Visual Illustration Strip -->
+<div class="flex items-start gap-space-md pt-1">
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">Member of an Aurum Partner Gym?</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed">
+            Connect your facility account to instantly unlock contactless NFC turnstile access, direct split sync with verified coaches, and consolidated receipts.
+          </p>
+</div>
+<!-- Stylized Digital Turnstile Pass Token Visual -->
+<div class="relative flex-shrink-0 w-16 h-20 rounded-xl bg-surface-container flex flex-col items-center justify-center p-1.5 shadow-md">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+<div class="w-8 h-1 rounded-full bg-secondary/80 mt-1 animate-pulse"></div>
+<span class="font-label-sm text-[8px] text-on-surface-variant uppercase tracking-tighter mt-1">NFC LINK</span>
+</div>
+</div>
+<!-- Feature Benefit Micro-Pill Matrix -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="text-secondary">⚡</span> Real-time Turnstile Pass
+        </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="text-primary">📋</span> Coach Custom Splits
+        </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="text-on-surface-variant">🧾</span> Digital Billing
+        </span>
+</div>
+<!-- Dual Call-To-Action Operations -->
+<div class="flex flex-col gap-2.5 pt-2">
+<!-- Primary Solid Gold Button -->
+<button class="w-full h-12 rounded-xl bg-primary text-surface-container-lowest font-headline-md text-body-md font-semibold flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(212,175,55,0.3),inset_0_1px_0_rgba(255,255,255,0.4)] active:scale-[0.98] transition-all" onclick="showFeedback('OPENING HIGH-FREQUENCY QR SCANNER')">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Scan Gym QR Pass</span>
+</button>
+<!-- Outlined Secondary Button -->
+<button class="w-full h-11 rounded-xl bg-surface-container-high/60 text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.98] transition-all" onclick="promptCodeEntry()">
+<span class="material-symbols-outlined text-[18px]">pin</span>
+<span>Enter 6-Digit Gym Code</span>
+</button>
+</div>
+</div>
+</div>
+<!-- App Preferences Section -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">SYSTEM PREFERENCES</span>
+<span class="font-label-sm text-[10px] text-primary/70 tracking-widest">DEVICE LOCAL</span>
+</div>
+<!-- Dark Slate Group Container -->
+<div class="flex flex-col rounded-2xl bg-surface-container-low overflow-hidden shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]">
+<!-- Item 1: Step Sensitivity -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-start gap-space-sm flex-1 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[18px]">directions_walk</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Step Counter Sensitivity</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">High Precision (Built-in Motion Core)</span>
+</div>
+</div>
+<!-- Toggle Button 1 -->
+<button aria-label="Toggle Step Sensitivity" class="w-12 h-7 rounded-full bg-secondary p-1 flex items-center justify-end transition-colors duration-200" id="toggle-steps" onclick="toggleSwitch('toggle-steps', 'STEP SENSOR RECALIBRATED')">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</button>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high/40"></div>
+<!-- Item 2: Rest Timer Sounds & Vibration -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-start gap-space-sm flex-1 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-[18px]">vibration</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Rest Timer Vibration</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Haptic chime on interval complete</span>
+</div>
+</div>
+<!-- Toggle Button 2 -->
+<button aria-label="Toggle Haptic Feedback" class="w-12 h-7 rounded-full bg-secondary p-1 flex items-center justify-end transition-colors duration-200" id="toggle-haptics" onclick="toggleSwitch('toggle-haptics', 'HAPTIC PATTERN ARMED')">
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</button>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high/40"></div>
+<!-- Item 3: Units Selector -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer active:bg-surface-container-high" onclick="cycleUnits()">
+<div class="flex items-start gap-space-sm flex-1 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined text-[18px]">straighten</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Measurement Units</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Global system standards</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+<span id="units-label">Metric (kg, cm, ml)</span>
+<span class="material-symbols-outlined text-[14px]">sync_alt</span>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high/40"></div>
+<!-- Item 4: Biometric Data Vault -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer active:bg-surface-container-high" onclick="showFeedback('ENCRYPTED ON APPLE T2/SECURE ENCLAVE')">
+<div class="flex items-start gap-space-sm flex-1 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Biometric Data Vault</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">100% On-Device Offline Storage</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-[10px] tracking-wide font-semibold">
+          ACTIVE
+        </span>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high/40"></div>
+<!-- Item 5: Clear Offline Cache -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer active:bg-surface-container-high" onclick="clearCache()">
+<div class="flex items-start gap-space-sm flex-1 pr-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-error-container mt-0.5">
+<span class="material-symbols-outlined text-[18px]">mop</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Clear Training Cache</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="cache-size">38.4 MB cached telemetry</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline hover:text-on-surface tracking-wider">
+          PURGE
+        </span>
+</div>
+</div>
+</div>
+<!-- Sign Out & Architecture Protocol Footer -->
+<div class="flex flex-col items-center justify-center pt-space-md space-y-2 text-center">
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors py-1.5 px-4 rounded-full hover:bg-surface-container-low active:scale-95" onclick="showFeedback('SECURE SESSION PRESERVED')">
+      Log Out of Athlete Account
+    </button>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-[10px] text-outline-variant tracking-widest uppercase">
+        AURUM FITNESS CLIENT V4.8.2 • ZERO-CLOUD ENCRYPTED
+      </span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+<script>
+  // Ensure the bottom navigation profile tab reflects the active state requested in spec
+  (function setActiveProfileTab() {
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+    const links = nav.querySelectorAll('a[data-path]');
+    links.forEach(link => {
+      const isProfile = link.getAttribute('data-path') === 'profile';
+      if (isProfile) {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.filter = 'drop-shadow(0 0 8px rgba(212,175,55,0.5))';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      } else {
+        link.classList.remove('text-primary');
+        link.classList.add('text-on-surface-variant');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.filter = 'none';
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      }
+    });
+  })();
+
+  // Toast feedback micro-interaction
+  let toastTimer = null;
+  function showFeedback(message) {
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+    
+    toastText.innerText = message;
+    toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+    toast.classList.add('opacity-100', 'translate-y-0');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-y-[-10px]');
+    }, 2400);
+  }
+
+  // Interactive UI Switches
+  function toggleSwitch(id, feedbackText) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const isActive = btn.classList.contains('bg-secondary');
+    if (isActive) {
+      btn.classList.remove('bg-secondary', 'justify-end');
+      btn.classList.add('bg-surface-variant', 'justify-start');
+      showFeedback('PREFERENCE DEACTIVATED');
+    } else {
+      btn.classList.remove('bg-surface-variant', 'justify-start');
+      btn.classList.add('bg-secondary', 'justify-end');
+      showFeedback(feedbackText);
+    }
+  }
+
+  // Unit switcher state machine
+  let currentUnit = 0;
+  const units = ['Metric (kg, cm, ml)', 'Imperial (lb, in, oz)'];
+  function cycleUnits() {
+    currentUnit = (currentUnit + 1) % units.length;
+    const label = document.getElementById('units-label');
+    if (label) {
+      label.innerText = units[currentUnit];
+    }
+    showFeedback('UNITS SWITCHED TO ' + (currentUnit === 0 ? 'METRIC' : 'IMPERIAL'));
+  }
+
+  // Cache purge animation
+  function clearCache() {
+    const cacheEl = document.getElementById('cache-size');
+    if (cacheEl) {
+      cacheEl.innerText = '0.0 KB cached telemetry';
+    }
+    showFeedback('38.4 MB RECLAIMED ON-DEVICE');
+  }
+
+  // Prompt code modal simulation
+  function promptCodeEntry() {
+    const code = prompt('Enter your 6-digit Aurum Facility Code:', '940218');
+    if (code) {
+      showFeedback('FACILITY CODE ' + code + ' RECOGNIZED');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="text-primary [filter:drop-shadow(0_0_8px_rgba(212,175,55,0.4))]"><div class="pointer-events-auto max-w-md mx-auto h-16 rounded-full bg-surface-container/85 backdrop-blur-2xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(212,175,55,0.15)] flex items-center justify-around px-space-sm"><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="today" href="#"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">Today</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="workouts" href="#"><span class="material-symbols-outlined text-[22px]">fitness_center</span><span class="font-label-sm text-label-sm mt-0.5">Workouts</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="exercises" href="#"><span class="material-symbols-outlined text-[22px]">sports_gymnastics</span><span class="font-label-sm text-label-sm mt-0.5">Exercises</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="analytics" href="#"><span class="material-symbols-outlined text-[22px]">query_stats</span><span class="font-label-sm text-label-sm mt-0.5">Analytics</span></a><a class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-path="profile" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-sm text-label-sm mt-0.5">Profile</span></a></div></nav></body></html>
