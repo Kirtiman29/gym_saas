@@ -9,22 +9,24 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  group('Obsidian Aurum Theme Tokens Unit Tests', () {
-    test('AppColors matches Stitch AI DESIGN.md specification exactly', () {
-      expect(AppColors.canvas, const Color(0xFF0D0F0E));
-      expect(AppColors.card, const Color(0xFF1A1E1C));
-      expect(AppColors.cardBorder, const Color(0xFF2A312D));
-      expect(AppColors.gold, const Color(0xFFD4AF37));
+  group('OnyxFit Volt Graphite Theme Tokens Unit Tests', () {
+    test('AppColors matches onyxfit_volt_graphite_design_system.md tokens', () {
+      expect(AppColors.canvas, const Color(0xFF0B0D10));
+      expect(AppColors.surface, const Color(0xFF11141A));
+      expect(AppColors.card, const Color(0xFF14181F));
+      expect(AppColors.cardBorder, const Color(0xFF262C36));
+      expect(AppColors.gold, const Color(0xFFC8FF00));
       expect(AppColors.emerald, const Color(0xFF34D399));
       expect(AppColors.cyanWater, const Color(0xFF38BDF8));
-      expect(AppColors.textPrimary, const Color(0xFFF0EDE4));
+      expect(AppColors.crimson, const Color(0xFFFF5C5C));
+      expect(AppColors.textPrimary, const Color(0xFFF8FAFC));
       expect(AppColors.textSecondary, const Color(0xFF94A3B8));
     });
 
-    test('AppTypography loads Sora, Plus Jakarta Sans, and Space Grotesk fonts', () {
-      expect(AppTypography.headlineXl.fontFamily, contains('Sora'));
-      expect(AppTypography.bodyMd.fontFamily, contains('PlusJakartaSans'));
-      expect(AppTypography.metricHero.fontFamily, contains('SpaceGrotesk'));
+    test('AppTypography loads Plus Jakarta Sans and Inter fonts', () {
+      expect(AppTypography.headlineXl.fontFamily, contains('PlusJakartaSans'));
+      expect(AppTypography.bodyMd.fontFamily, contains('Inter'));
+      expect(AppTypography.metricHero.fontFamily, contains('PlusJakartaSans'));
     });
 
     test('AppTheme creates a valid dark Material 3 theme', () {

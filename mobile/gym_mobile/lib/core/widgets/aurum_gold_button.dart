@@ -56,7 +56,7 @@ class AurumGoldButton extends StatelessWidget {
 
     return SizedBox(
       width: isFullWidth ? double.infinity : null,
-      height: 52,
+      height: 50,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
@@ -65,7 +65,7 @@ class AurumGoldButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.goldDark,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(9999),
           ),
         ),
         child: buttonContent,

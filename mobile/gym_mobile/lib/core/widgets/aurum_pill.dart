@@ -29,9 +29,9 @@ class AurumPill extends StatelessWidget {
 
     switch (style) {
       case PillStyle.gold:
-        textColor = AppColors.goldLight;
+        textColor = AppColors.gold;
         bgColor = isSelected ? AppColors.gold : AppColors.goldContainer;
-        borderColor = AppColors.gold;
+        borderColor = isSelected ? AppColors.gold : AppColors.borderGold;
         if (isSelected) textColor = AppColors.canvas;
         break;
       case PillStyle.emerald:

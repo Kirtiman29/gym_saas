@@ -33,20 +33,20 @@ void main() {
 
       // Check BottomNavigationBar items
       expect(find.text('Today'), findsOneWidget);
-      expect(find.text('Workouts'), findsOneWidget);
+      expect(find.text('Run'), findsOneWidget);
       expect(find.text('Exercises'), findsOneWidget);
       expect(find.text('Analytics'), findsOneWidget);
-      expect(find.text('Profile'), findsOneWidget);
+      expect(find.text('Gym Log'), findsOneWidget);
 
       // Verify TodayScreen content is shown
-      expect(find.text('AURUM'), findsOneWidget);
+      expect(find.text('ONYXFIT'), findsOneWidget);
       expect(find.text('Good Morning, Alex'), findsOneWidget);
       expect(find.text('DAILY STEPS'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('navigates to Workouts tab when tapped', (tester) async {
+    testWidgets('navigates to Run tab when tapped', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.darkTheme,
@@ -55,13 +55,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap on 'Workouts' tab
-      await tester.tap(find.text('Workouts'));
+      // Tap on 'Run' tab
+      await tester.tap(find.text('Run'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Workout Programs'), findsOneWidget);
-      expect(find.text('Push • Pull • Legs'), findsOneWidget);
-      expect(find.text('Offline Vault Active'), findsOneWidget);
+      expect(find.text('Run & Distance'), findsOneWidget);
+      expect(find.text('Start Run'), findsOneWidget);
+      expect(find.text('OUTDOOR (GPS)'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
     });
@@ -106,7 +106,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('navigates to Profile tab and displays Partner Gym Gateway', (tester) async {
+    testWidgets('navigates to Gym Log tab and displays Logger, Custom Workout, and PRs', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.darkTheme,
@@ -115,15 +115,18 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap on 'Profile' tab
-      await tester.tap(find.text('Profile'));
+      // Tap on 'Gym Log' tab
+      await tester.tap(find.text('Gym Log'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Athlete Profile'), findsOneWidget);
-      expect(find.text('Alex Morgan'), findsOneWidget);
-      expect(find.text('Member of an Aurum Partner Gym?'), findsOneWidget);
-      expect(find.text('Scan Gym QR Pass'), findsOneWidget);
-      expect(find.text('Enter 6-Digit Gym Code'), findsOneWidget);
+      expect(find.text('Gym Logger'), findsOneWidget);
+      expect(find.text('Create Custom Workout'), findsOneWidget);
+      expect(find.text('Quick Freestyle Session'), findsOneWidget);
+
+      // Switch to Personal Records tab
+      await tester.tap(find.text('PERSONAL RECORDS (PR)'));
+      await tester.pumpAndSettle();
+      expect(find.text('No Personal Records Yet'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
     });

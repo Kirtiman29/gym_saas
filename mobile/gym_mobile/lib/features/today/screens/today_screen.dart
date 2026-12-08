@@ -45,14 +45,19 @@ class _TodayScreenState extends State<TodayScreen> {
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: SafeArea(
-        child: ValueListenableBuilder(
-          valueListenable: HiveService.dailyMetricsListenable,
-          builder: (context, box, _) {
+        child: AnimatedBuilder(
+          animation: Listenable.merge([
+            HiveService.dailyMetricsListenable,
+            HiveService.runHistoryListenable,
+            HiveService.workoutHistoryListenable,
+          ]),
+          builder: (context, _) {
             final metrics = HiveService.getTodayMetrics();
             final steps = (metrics['steps'] as num?)?.toInt() ?? 0;
             final distanceKm = (metrics['distance_km'] as num?)?.toDouble() ?? 0.0;
             final calories = (metrics['calories_kcal'] as num?)?.toInt() ?? 0;
             final waterMl = (metrics['water_ml'] as num?)?.toInt() ?? 0;
+            final activeMinutes = HiveService.getTodayActiveMinutes();
 
             final profile = HiveService.getUserProfile();
             final userName = (profile['name'] as String?)?.split(' ').first ?? 'Alex';
@@ -75,9 +80,9 @@ class _TodayScreenState extends State<TodayScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'AURUM',
+                              'ONYXFIT',
                               style: AppTypography.headlineMd.copyWith(
-                                letterSpacing: 2,
+                                letterSpacing: 1.5,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -85,9 +90,9 @@ class _TodayScreenState extends State<TodayScreen> {
                             Text(
                               'TODAY',
                               style: AppTypography.headlineMd.copyWith(
-                                letterSpacing: 1.5,
+                                letterSpacing: 1.0,
                                 color: AppColors.gold,
-                                fontWeight: FontWeight.w300,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ],
@@ -250,7 +255,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   goalSteps: stepGoal,
                   distanceKm: distanceKm,
                   caloriesKcal: calories,
-                  activeMinutes: 42,
+                  activeMinutes: activeMinutes,
                   onTapEditGoal: () async {
                     final newGoal = await StepGoalBottomSheet.show(context, stepGoal);
                     if (newGoal != null && mounted) {

@@ -35,7 +35,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Top branding & Greeting
-      expect(find.text('AURUM'), findsOneWidget);
+      expect(find.text('ONYXFIT'), findsOneWidget);
       expect(find.text('TODAY'), findsOneWidget);
       expect(find.text('Good Morning, Alex'), findsOneWidget);
       expect(find.text('Ready for your daily peak?'), findsOneWidget);
@@ -124,7 +124,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('AURUM'), findsOneWidget);
+      expect(find.text('ONYXFIT'), findsOneWidget);
       expect(find.text('TODAY'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());

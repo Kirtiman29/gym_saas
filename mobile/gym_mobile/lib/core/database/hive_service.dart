@@ -12,6 +12,8 @@ class HiveService {
   static const String boxDailyMetrics = 'daily_metrics_box';
   static const String boxUserProfile = 'user_profile_box';
   static const String boxWorkoutHistory = 'workout_history_box';
+  static const String boxCustomWorkouts = 'custom_workouts_box';
+  static const String boxRunHistory = 'run_history_box';
 
   static bool _isInitialized = false;
 
@@ -20,7 +22,9 @@ class HiveService {
     if (_isInitialized &&
         Hive.isBoxOpen(boxDailyMetrics) &&
         Hive.isBoxOpen(boxUserProfile) &&
-        Hive.isBoxOpen(boxWorkoutHistory)) {
+        Hive.isBoxOpen(boxWorkoutHistory) &&
+        Hive.isBoxOpen(boxCustomWorkouts) &&
+        Hive.isBoxOpen(boxRunHistory)) {
       return;
     }
 
@@ -36,6 +40,8 @@ class HiveService {
       Hive.openBox<Map>(boxDailyMetrics),
       Hive.openBox<Map>(boxUserProfile),
       Hive.openBox<Map>(boxWorkoutHistory),
+      Hive.openBox<Map>(boxCustomWorkouts),
+      Hive.openBox<Map>(boxRunHistory),
     ]);
 
     _isInitialized = true;
@@ -119,6 +125,37 @@ class HiveService {
     current['calories_kcal'] = calories;
 
     await box.put(todayKey, current);
+  }
+
+  /// Calculates dynamic active minutes for today from:
+  /// - Step cadence (~100 steps/min) or today's logged run duration (whichever is greater)
+  /// - Plus today's logged gym workout session duration
+  static int getTodayActiveMinutes() {
+    final metrics = getTodayMetrics();
+    final steps = (metrics['steps'] as num?)?.toInt() ?? 0;
+    final stepMinutes = (steps / 100).round();
+
+    final todayPrefix = todayKey; // yyyy-MM-dd
+    int runSecondsToday = 0;
+    for (final run in getRunHistory()) {
+      final startTime = run['start_time'] as String? ?? '';
+      if (startTime.startsWith(todayPrefix)) {
+        runSecondsToday += (run['duration_seconds'] as num?)?.toInt() ?? 0;
+      }
+    }
+    final runMinutes = (runSecondsToday / 60).round();
+
+    int workoutSecondsToday = 0;
+    for (final session in getCompletedWorkouts()) {
+      final startTime = session['start_time'] as String? ?? '';
+      if (startTime.startsWith(todayPrefix)) {
+        workoutSecondsToday += (session['duration_seconds'] as num?)?.toInt() ?? 0;
+      }
+    }
+    final workoutMinutes = (workoutSecondsToday / 60).round();
+
+    final movementMinutes = stepMinutes > runMinutes ? stepMinutes : runMinutes;
+    return movementMinutes + workoutMinutes;
   }
 
   /// Increments daily water intake (e.g. +250 ml tap) and resets reminder timer
@@ -545,6 +582,165 @@ class HiveService {
     return null;
   }
 
+  /// Computes Personal Records (PRs) per exercise across all completed workouts.
+  /// Ranks by heaviest weight lifted (tie-broken by highest reps and newest date).
+  static List<Map<String, dynamic>> getExercisePRs() {
+    final workouts = getCompletedWorkouts();
+    final Map<String, Map<String, dynamic>> prsByExercise = {};
+
+    for (final session in workouts) {
+      final startTime = session['start_time'] as String? ?? '';
+      final summaries = session['exercise_summaries'] as List<dynamic>?;
+      if (summaries == null) continue;
+
+      for (final ex in summaries) {
+        final exMap = Map<String, dynamic>.from(ex as Map);
+        final name = exMap['name'] as String? ?? '';
+        if (name.isEmpty) continue;
+
+        final sets = exMap['sets'] as List<dynamic>? ?? const [];
+        for (final s in sets) {
+          final setMap = Map<String, dynamic>.from(s as Map);
+          final isCompleted = (setMap['is_completed'] as bool?) ?? true;
+          if (!isCompleted) continue;
+
+          final weight = (setMap['weight_kg'] as num?)?.toDouble() ?? 0.0;
+          final reps = (setMap['reps'] as num?)?.toInt() ?? 0;
+          if (reps <= 0 && weight <= 0) continue;
+
+          // Epley estimated 1RM formula
+          final est1rm = weight > 0
+              ? double.parse((weight * (1 + reps / 30.0)).toStringAsFixed(1))
+              : 0.0;
+
+          final existing = prsByExercise[name];
+          final existingWeight = (existing?['max_weight_kg'] as num?)?.toDouble() ?? -1.0;
+          final existingReps = (existing?['best_reps'] as num?)?.toInt() ?? -1;
+
+          final isNewBest = existing == null ||
+              weight > existingWeight ||
+              (weight == existingWeight && reps > existingReps);
+
+          if (isNewBest) {
+            prsByExercise[name] = {
+              'name': name,
+              'target_muscle': exMap['target_muscle'] as String? ?? 'Full Body',
+              'equipment': exMap['equipment'] as String? ?? 'Custom',
+              'max_weight_kg': weight,
+              'best_reps': reps,
+              'estimated_1rm': est1rm,
+              'achieved_at': startTime,
+            };
+          }
+        }
+      }
+    }
+
+    final list = prsByExercise.values.toList();
+    list.sort((a, b) {
+      final bW = (b['max_weight_kg'] as num?)?.toDouble() ?? 0.0;
+      final aW = (a['max_weight_kg'] as num?)?.toDouble() ?? 0.0;
+      final cmp = bW.compareTo(aW);
+      if (cmp != 0) return cmp;
+      return (b['best_reps'] as num? ?? 0).compareTo(a['best_reps'] as num? ?? 0);
+    });
+    return list;
+  }
+
+  // ------------------ CUSTOM WORKOUT TEMPLATES ------------------
+
+  /// Saves or updates a user-created custom workout template in Hive
+  static Future<void> saveCustomWorkout(Map<String, dynamic> workoutJson) async {
+    final box = Hive.box<Map>(boxCustomWorkouts);
+    final id = workoutJson['id'] as String? ?? 'custom_${DateTime.now().millisecondsSinceEpoch}';
+    await box.put(id, workoutJson);
+  }
+
+  /// Returns all saved custom workouts sorted by newest first
+  static List<Map<String, dynamic>> getCustomWorkouts() {
+    final box = Hive.box<Map>(boxCustomWorkouts);
+    final list = <Map<String, dynamic>>[];
+
+    for (final key in box.keys) {
+      final item = box.get(key);
+      if (item != null) {
+        list.add(Map<String, dynamic>.from(item));
+      }
+    }
+
+    list.sort((a, b) {
+      final aTime = a['created_at'] as String? ?? '';
+      final bTime = b['created_at'] as String? ?? '';
+      return bTime.compareTo(aTime);
+    });
+
+    return list;
+  }
+
+  /// Deletes a saved custom workout template by id
+  static Future<void> deleteCustomWorkout(String id) async {
+    final box = Hive.box<Map>(boxCustomWorkouts);
+    await box.delete(id);
+  }
+
+  // ------------------ RUNNING SESSIONS & HISTORY ------------------
+
+  /// Saves a completed run/walk session into local Hive history
+  static Future<void> saveRunSession(Map<String, dynamic> runJson) async {
+    final box = Hive.box<Map>(boxRunHistory);
+    final id = runJson['id'] as String? ?? 'run_${DateTime.now().millisecondsSinceEpoch}';
+    await box.put(id, runJson);
+  }
+
+  /// Returns all completed run sessions sorted newest first
+  static List<Map<String, dynamic>> getRunHistory() {
+    final box = Hive.box<Map>(boxRunHistory);
+    final list = <Map<String, dynamic>>[];
+
+    for (final key in box.keys) {
+      final item = box.get(key);
+      if (item != null) {
+        list.add(Map<String, dynamic>.from(item));
+      }
+    }
+
+    list.sort((a, b) {
+      final aTime = a['start_time'] as String? ?? '';
+      final bTime = b['start_time'] as String? ?? '';
+      return bTime.compareTo(aTime);
+    });
+
+    return list;
+  }
+
+  /// Returns weekly running summary (last 7 days)
+  static Map<String, dynamic> getWeeklyRunSummary() {
+    final runs = getRunHistory();
+    final sevenDaysAgo = DateTime.now().subtract(const Duration(days: 7));
+    double totalKm = 0.0;
+    int totalSeconds = 0;
+    int totalRuns = 0;
+    int totalCalories = 0;
+
+    for (final r in runs) {
+      final startStr = r['start_time'] as String? ?? '';
+      final start = DateTime.tryParse(startStr);
+      if (start != null && start.isAfter(sevenDaysAgo)) {
+        totalRuns++;
+        totalKm += (r['distance_km'] as num?)?.toDouble() ?? 0.0;
+        totalSeconds += (r['duration_seconds'] as num?)?.toInt() ?? 0;
+        totalCalories += (r['calories_kcal'] as num?)?.toInt() ?? 0;
+      }
+    }
+
+    return {
+      'total_runs': totalRuns,
+      'total_km': double.parse(totalKm.toStringAsFixed(2)),
+      'total_seconds': totalSeconds,
+      'total_calories': totalCalories,
+    };
+  }
+
   /// ValueNotifier / Listenables for reactive UI updates without full screen rebuilds
   static ValueListenable<Box<Map>> get dailyMetricsListenable =>
       Hive.box<Map>(boxDailyMetrics).listenable();
@@ -554,4 +750,10 @@ class HiveService {
 
   static ValueListenable<Box<Map>> get workoutHistoryListenable =>
       Hive.box<Map>(boxWorkoutHistory).listenable();
+
+  static ValueListenable<Box<Map>> get customWorkoutsListenable =>
+      Hive.box<Map>(boxCustomWorkouts).listenable();
+
+  static ValueListenable<Box<Map>> get runHistoryListenable =>
+      Hive.box<Map>(boxRunHistory).listenable();
 }

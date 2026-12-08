@@ -21,7 +21,7 @@ class StepCounterRing extends StatelessWidget {
     this.goalSteps = 10000,
     required this.distanceKm,
     required this.caloriesKcal,
-    this.activeMinutes = 42,
+    this.activeMinutes = 0,
     this.onTapEditGoal,
   });
 
@@ -85,41 +85,19 @@ class StepCounterRing extends StatelessWidget {
               ),
             ),
 
-          // Ambient Radial Glow & Circular Arc
+          // Crisp Minimalist Circular Arc (no heavy blur shadows)
           SizedBox(
-            width: 220,
-            height: 220,
+            width: 212,
+            height: 212,
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Ambient Radial Glow Backlight
-                Container(
-                  width: 160,
-                  height: 160,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.emerald.withValues(alpha: 0.15),
-                        blurRadius: 40,
-                        spreadRadius: 10,
-                      ),
-                      BoxShadow(
-                        color: AppColors.gold.withValues(alpha: 0.08),
-                        blurRadius: 30,
-                        spreadRadius: 5,
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Custom Painter for Glowing Neon Arc
                 CustomPaint(
                   size: const Size(200, 200),
                   painter: _StepRingPainter(
                     percentage: percentage,
-                    trackColor: AppColors.cardHighest,
-                    progressColor: AppColors.emerald,
+                    trackColor: AppColors.cardBorder,
+                    progressColor: AppColors.gold,
                   ),
                 ),
 
@@ -130,7 +108,7 @@ class StepCounterRing extends StatelessWidget {
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(LucideIcons.footprints, size: 13, color: AppColors.emerald),
+                        const Icon(LucideIcons.footprints, size: 13, color: AppColors.gold),
                         const SizedBox(width: 4),
                         Text(
                           'DAILY STEPS',
@@ -164,7 +142,7 @@ class StepCounterRing extends StatelessWidget {
                           width: 4,
                           height: 4,
                           decoration: const BoxDecoration(
-                            color: AppColors.emerald,
+                            color: AppColors.gold,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -172,7 +150,7 @@ class StepCounterRing extends StatelessWidget {
                         Text(
                           '$percentInt%',
                           style: AppTypography.labelMd.copyWith(
-                            color: AppColors.emerald,
+                            color: AppColors.gold,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

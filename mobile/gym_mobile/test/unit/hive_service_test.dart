@@ -88,5 +88,20 @@ void main() {
       await HiveService.setGoalNotifiedToday(true);
       expect(HiveService.isGoalNotifiedToday(), isTrue);
     });
+
+    test('getTodayActiveMinutes calculates dynamically from steps, runs, and workouts', () async {
+      await HiveService.updateTodaySteps(0);
+      expect(HiveService.getTodayActiveMinutes(), 0);
+
+      await HiveService.updateTodaySteps(3500); // ~35 mins
+      expect(HiveService.getTodayActiveMinutes(), 35);
+
+      await HiveService.saveCompletedWorkout({
+        'id': 'w_today_1',
+        'start_time': DateTime.now().toIso8601String(),
+        'duration_seconds': 1800, // 30 mins
+      });
+      expect(HiveService.getTodayActiveMinutes(), 65);
+    });
   });
 }

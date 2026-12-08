@@ -18,7 +18,7 @@ class AurumCard extends StatelessWidget {
     this.margin,
     this.backgroundColor,
     this.borderColor,
-    this.borderRadius = 20,
+    this.borderRadius = 18,
     this.onTap,
   });
 

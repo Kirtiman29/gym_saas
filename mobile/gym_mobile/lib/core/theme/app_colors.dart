@@ -1,42 +1,44 @@
 import 'package:flutter/material.dart';
 
-/// Obsidian Aurum Design Tokens based on stitch_luxury_mobile_design_system/DESIGN.md
+/// OnyxFit — Volt Graphite Minimalist Design Tokens
+/// Based on onyxfit_volt_graphite_design_system.md
 class AppColors {
   AppColors._();
 
-  // Canvas & Backgrounds
-  static const Color canvas = Color(0xFF0D0F0E); // Deep matte obsidian
-  static const Color surface = Color(0xFF141715); // Secondary recessed base
-  static const Color card = Color(0xFF1A1E1C); // Glassmorphic card surface
-  static const Color cardHigh = Color(0xFF282A29); // Elevated card element
-  static const Color cardHighest = Color(0xFF333534); // Highest surface element
+  // Canvas & Surfaces
+  static const Color canvas = Color(0xFF0B0D10); // Deep matte obsidian charcoal
+  static const Color surface = Color(0xFF11141A); // Header & bottom navigation bar
+  static const Color card = Color(0xFF14181F); // Primary card surface
+  static const Color cardHigh = Color(0xFF1D222B); // Elevated interactive tile
+  static const Color cardHighest = Color(0xFF262C36); // Highest tonal surface
 
-  // Structural 1px Borders
-  static const Color cardBorder = Color(0xFF2A312D);
-  static const Color borderSubtle = Color(0xFF1F2421);
-  static const Color borderGold = Color(0x66D4AF37); // Subtle gold edge
+  // Structural 1px Hairline Borders
+  static const Color cardBorder = Color(0xFF262C36);
+  static const Color outlineElevated = Color(0xFF2E3542);
+  static const Color borderSubtle = Color(0xFF1B2028);
+  static const Color borderGold = Color(0x4DC8FF00); // 30% Volt Lime outline
 
-  // Primary - Aurum Champagne Gold (High-value CTAs & badges)
-  static const Color gold = Color(0xFFD4AF37);
-  static const Color goldLight = Color(0xFFF2CA50);
-  static const Color goldDark = Color(0xFF554300);
-  static const Color goldContainer = Color(0x26D4AF37); // 15% opacity gold wash
+  // Primary - Electric Volt Lime (High-visibility CTAs, rings, routes & PRs)
+  static const Color gold = Color(0xFFC8FF00);
+  static const Color goldLight = Color(0xFFD9FF4D);
+  static const Color goldDark = Color(0xFF7FA300);
+  static const Color goldContainer = Color(0xFF161F00);
 
-  // Secondary - Neon Mint Emerald (Biometrics, Steps & Uptrends)
+  // Secondary - Mint Emerald (Live GPS active state & completed sets)
   static const Color emerald = Color(0xFF34D399);
-  static const Color emeraldBright = Color(0xFF45DFA4);
-  static const Color emeraldContainer = Color(0x2634D399); // 15% opacity emerald wash
+  static const Color emeraldBright = Color(0xFF34D399);
+  static const Color emeraldContainer = Color(0xFF06281E);
 
   // Utility Accents
-  static const Color cyanWater = Color(0xFF38BDF8); // Water hydration
-  static const Color cyanContainer = Color(0x2638BDF8);
-  static const Color crimson = Color(0xFFFF5C5C); // Warning & Injury alert
-  static const Color crimsonContainer = Color(0x26FF5C5C);
+  static const Color cyanWater = Color(0xFF38BDF8); // Hydration & body sliders
+  static const Color cyanContainer = Color(0xFF001E2C);
+  static const Color crimson = Color(0xFFFF5C5C); // Map finish pin & warnings
+  static const Color crimsonContainer = Color(0xFF2D0F12);
 
   // Typography Colors
-  static const Color textPrimary = Color(0xFFF0EDE4); // High-contrast Ivory
-  static const Color textSecondary = Color(0xFF94A3B8); // Slate muted copy
-  static const Color textMuted = Color(0xFF64748B); // Low priority hints
-  static const Color textGold = Color(0xFFF2CA50);
-  static const Color textEmerald = Color(0xFF45DFA4);
+  static const Color textPrimary = Color(0xFFF8FAFC); // Crisp off-white
+  static const Color textSecondary = Color(0xFF94A3B8); // Cool slate
+  static const Color textMuted = Color(0xFF64748B); // Muted hints
+  static const Color textGold = Color(0xFFC8FF00);
+  static const Color textEmerald = Color(0xFF34D399);
 }

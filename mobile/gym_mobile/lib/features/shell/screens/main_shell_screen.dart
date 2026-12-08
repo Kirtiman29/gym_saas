@@ -3,10 +3,10 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../today/screens/today_screen.dart';
-import '../../workouts/screens/workout_programs_screen.dart';
+import '../../running/screens/running_screen.dart';
 import '../../exercises/screens/exercise_catalog_screen.dart';
 import '../../analytics/screens/health_analytics_screen.dart';
-import '../../profile/screens/athlete_profile_screen.dart';
+import '../../workouts/screens/gym_logger_screen.dart';
 
 class MainShellScreen extends StatefulWidget {
   final int initialIndex;
@@ -22,10 +22,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
   static const List<Widget> _screens = [
     TodayScreen(),
-    WorkoutProgramsScreen(),
+    RunningScreen(),
     ExerciseCatalogScreen(),
     HealthAnalyticsScreen(),
-    AthleteProfileScreen(),
+    GymLoggerScreen(),
   ];
 
   @override
@@ -44,7 +44,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: AppColors.canvas,
+          color: AppColors.surface,
           border: Border(top: BorderSide(color: AppColors.cardBorder, width: 1)),
         ),
         child: SafeArea(
@@ -54,29 +54,29 @@ class _MainShellScreenState extends State<MainShellScreen> {
             child: BottomNavigationBar(
               currentIndex: _currentIndex,
               onTap: (index) => setState(() => _currentIndex = index),
-              backgroundColor: AppColors.canvas,
+              backgroundColor: AppColors.surface,
               elevation: 0,
               type: BottomNavigationBarType.fixed,
               selectedItemColor: AppColors.gold,
-              unselectedItemColor: AppColors.textSecondary,
+              unselectedItemColor: AppColors.textMuted,
               selectedLabelStyle: AppTypography.labelSm.copyWith(
                 fontWeight: FontWeight.w700,
                 color: AppColors.gold,
               ),
               unselectedLabelStyle: AppTypography.labelSm.copyWith(
                 fontWeight: FontWeight.w500,
-                color: AppColors.textSecondary,
+                color: AppColors.textMuted,
               ),
               items: const [
                 BottomNavigationBarItem(
-                  icon: Icon(LucideIcons.calendar, size: 20),
-                  activeIcon: Icon(LucideIcons.calendar, size: 20, color: AppColors.gold),
+                  icon: Icon(LucideIcons.activity, size: 20),
+                  activeIcon: Icon(LucideIcons.activity, size: 20, color: AppColors.gold),
                   label: 'Today',
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(LucideIcons.dumbbell, size: 20),
-                  activeIcon: Icon(LucideIcons.dumbbell, size: 20, color: AppColors.gold),
-                  label: 'Workouts',
+                  icon: Icon(LucideIcons.navigation, size: 20),
+                  activeIcon: Icon(LucideIcons.navigation, size: 20, color: AppColors.gold),
+                  label: 'Run',
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(LucideIcons.activity, size: 20),
@@ -89,9 +89,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   label: 'Analytics',
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(LucideIcons.user, size: 20),
-                  activeIcon: Icon(LucideIcons.user, size: 20, color: AppColors.gold),
-                  label: 'Profile',
+                  icon: Icon(LucideIcons.trophy, size: 20),
+                  activeIcon: Icon(LucideIcons.trophy, size: 20, color: AppColors.gold),
+                  label: 'Gym Log',
                 ),
               ],
             ),
