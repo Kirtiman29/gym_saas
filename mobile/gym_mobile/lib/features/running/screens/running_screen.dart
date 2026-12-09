@@ -1,24 +1,26 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:pedometer/pedometer.dart';
 import '../../../core/database/hive_service.dart';
+import '../../../core/services/music_bridge_service.dart';
+import '../../../core/services/pedometer_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/aurum_card.dart';
 import '../../../core/widgets/aurum_gold_button.dart';
 import '../../../core/widgets/aurum_pill.dart';
+import '../widgets/run_music_strip.dart';
 import '../widgets/run_route_summary_sheet.dart';
-
-enum _RunMode { gpsOutdoor, indoorStride }
 
 enum _RunState { idle, running, paused }
 
-/// Dedicated Running & Distance Tracker Screen
-/// Supports Outdoor GPS distance/pace tracking and Indoor Step-Calibrated running.
+/// Dedicated Outdoor GPS Running & Distance Tracker Screen
 class RunningScreen extends StatefulWidget {
   const RunningScreen({super.key});
 
@@ -26,8 +28,7 @@ class RunningScreen extends StatefulWidget {
   State<RunningScreen> createState() => _RunningScreenState();
 }
 
-class _RunningScreenState extends State<RunningScreen> {
-  _RunMode _mode = _RunMode.gpsOutdoor;
+class _RunningScreenState extends State<RunningScreen> with WidgetsBindingObserver {
   _RunState _runState = _RunState.idle;
 
   Timer? _timer;
@@ -35,16 +36,138 @@ class _RunningScreenState extends State<RunningScreen> {
   StreamSubscription<StepCount>? _stepSub;
 
   DateTime? _sessionStartTime;
+  int _accumulatedMillis = 0;
+  int _segmentStartedAtMillis = 0;
   int _elapsedSeconds = 0;
   double _distanceMeters = 0.0;
   int _runSteps = 0;
+  int? _todayStepsAtRunStart;
   int? _lastRawSteps;
   Position? _lastPosition;
   final List<Map<String, double>> _routePoints = [];
   String _statusNote = 'Ready to track your run';
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    MusicBridgeService.initialize();
+    _restoreActiveRunIfNeeded();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+      if (_runState != _RunState.idle && !Platform.environment.containsKey('FLUTTER_TEST')) {
+        _persistActiveSnapshot();
+      }
+      return;
+    }
+
+    if (state == AppLifecycleState.resumed) {
+      MusicBridgeService.refreshState();
+      if (_runState == _RunState.running) {
+        _syncElapsedAndBackgroundTelemetry();
+      }
+    }
+  }
+
+  Future<void> _syncElapsedAndBackgroundTelemetry() async {
+    await PedometerService.syncFromBackground();
+    if (!mounted) return;
+    setState(() {
+      _elapsedSeconds = _currentElapsedSeconds;
+      if (_todayStepsAtRunStart != null) {
+        final todaySteps = (HiveService.getTodayMetrics()['steps'] as num?)?.toInt() ?? 0;
+        final bgRunSteps = math.max(0, todaySteps - _todayStepsAtRunStart!);
+        if (bgRunSteps > _runSteps) {
+          _runSteps = bgRunSteps;
+        }
+      }
+    });
+    if (_runState == _RunState.running && (_timer == null || !_timer!.isActive)) {
+      _startTimer();
+    }
+    if (_runState == _RunState.running && _gpsSub == null) {
+      _startSensors();
+    }
+  }
+
+  void _restoreActiveRunIfNeeded() {
+    try {
+      final snap = HiveService.getActiveRunSnapshot();
+      if (snap == null) return;
+      final stateStr = snap['state'] as String? ?? 'idle';
+      if (stateStr != 'running' && stateStr != 'paused') return;
+
+      _sessionStartTime = DateTime.tryParse(snap['session_start_time'] as String? ?? '') ?? DateTime.now();
+      _accumulatedMillis = (snap['accumulated_ms'] as num?)?.toInt() ?? 0;
+      _segmentStartedAtMillis = (snap['segment_started_ms'] as num?)?.toInt() ?? 0;
+      _distanceMeters = (snap['distance_meters'] as num?)?.toDouble() ?? 0.0;
+      _runSteps = (snap['run_steps'] as num?)?.toInt() ?? 0;
+      _todayStepsAtRunStart = (snap['today_steps_baseline'] as num?)?.toInt();
+
+      final rawPoints = snap['route_points'] as List<dynamic>? ?? const [];
+      _routePoints
+        ..clear()
+        ..addAll(rawPoints.whereType<Map>().map((p) => <String, double>{
+              'lat': (p['lat'] as num?)?.toDouble() ?? 0.0,
+              'lng': (p['lng'] as num?)?.toDouble() ?? 0.0,
+            }));
+
+      _runState = stateStr == 'running' ? _RunState.running : _RunState.paused;
+      _elapsedSeconds = _currentElapsedSeconds;
+      _statusNote = _runState == _RunState.running
+          ? 'GPS Active • Tracking outdoor distance'
+          : 'Run paused';
+
+      if (_runState == _RunState.running) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _runState == _RunState.running) {
+            _startTimer();
+            _startSensors();
+          }
+        });
+      }
+    } catch (e) {
+      debugPrint('[RunningScreen] Restore active snapshot error: $e');
+    }
+  }
+
+  Future<void> _persistActiveSnapshot() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST') || _runState == _RunState.idle) {
+      return;
+    }
+    try {
+      await HiveService.saveActiveRunSnapshot({
+        'state': _runState == _RunState.running ? 'running' : 'paused',
+        'session_start_time': (_sessionStartTime ?? DateTime.now()).toIso8601String(),
+        'accumulated_ms': _accumulatedMillis,
+        'segment_started_ms': _segmentStartedAtMillis,
+        'distance_meters': _distanceMeters,
+        'run_steps': _runSteps,
+        'today_steps_baseline': _todayStepsAtRunStart,
+        'route_points': List<Map<String, double>>.from(_routePoints),
+      });
+    } catch (e) {
+      debugPrint('[RunningScreen] Persist active snapshot error: $e');
+    }
+  }
+
+  int get _currentElapsedSeconds {
+    var totalMs = _accumulatedMillis;
+    if (_runState == _RunState.running && _segmentStartedAtMillis > 0) {
+      totalMs += math.max(0, DateTime.now().millisecondsSinceEpoch - _segmentStartedAtMillis);
+    }
+    return totalMs ~/ 1000;
+  }
+
+  @override
   void dispose() {
+    if (_runState != _RunState.idle && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      _persistActiveSnapshot();
+    }
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     _gpsSub?.cancel();
     _stepSub?.cancel();
@@ -56,13 +179,6 @@ class _RunningScreenState extends State<RunningScreen> {
   double get _userWeightKg {
     final profile = HiveService.getUserProfile();
     return (profile['weight_kg'] as num?)?.toDouble() ?? 70.0;
-  }
-
-  double get _runningStrideMeters {
-    final profile = HiveService.getUserProfile();
-    final heightCm = (profile['height_cm'] as num?)?.toDouble() ?? 175.0;
-    // Biomechanical running stride estimate (~0.62 * height in meters)
-    return (heightCm / 100.0) * 0.62;
   }
 
   int get _estimatedCalories => (_userWeightKg * _distanceKm * 1.036).round();
@@ -87,47 +203,78 @@ class _RunningScreenState extends State<RunningScreen> {
   }
 
   Future<void> _startRun() async {
-    _sessionStartTime ??= DateTime.now();
-
-    if (_mode == _RunMode.gpsOutdoor && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
       final hasGps = await _ensureLocationPermission();
       if (!hasGps) {
         if (!mounted) return;
         setState(() {
-          _mode = _RunMode.indoorStride;
-          _statusNote = 'GPS unavailable — switched to Indoor Stride mode';
+          _statusNote = 'Location permission required for GPS run tracking';
         });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enable Location / GPS permission to start a run')),
+        );
+        return;
       }
     }
+
+    _sessionStartTime ??= DateTime.now();
+    _todayStepsAtRunStart ??= (HiveService.getTodayMetrics()['steps'] as num?)?.toInt() ?? 0;
+    _segmentStartedAtMillis = DateTime.now().millisecondsSinceEpoch;
 
     if (!mounted) return;
     setState(() {
       _runState = _RunState.running;
-      _statusNote = _mode == _RunMode.gpsOutdoor
-          ? 'GPS Active • Tracking outdoor distance'
-          : 'Stride Active • Tracking running steps';
+      _elapsedSeconds = _currentElapsedSeconds;
+      _statusNote = 'GPS Active • Tracking outdoor distance';
     });
 
+    await _persistActiveSnapshot();
     _startTimer();
     _startSensors();
+    if (HiveService.isAutoPlayMusicOnRun()) {
+      MusicBridgeService.playIfPaused();
+    }
   }
 
   void _pauseRun() {
+    if (_segmentStartedAtMillis > 0) {
+      _accumulatedMillis += math.max(0, DateTime.now().millisecondsSinceEpoch - _segmentStartedAtMillis);
+      _segmentStartedAtMillis = 0;
+    }
     _timer?.cancel();
+    _timer = null;
     _gpsSub?.cancel();
+    _gpsSub = null;
     _stepSub?.cancel();
+    _stepSub = null;
     _lastPosition = null;
     _lastRawSteps = null;
+    if (HiveService.isAutoPlayMusicOnRun()) {
+      MusicBridgeService.pauseIfPlaying();
+    }
     setState(() {
       _runState = _RunState.paused;
+      _elapsedSeconds = _currentElapsedSeconds;
       _statusNote = 'Run paused';
     });
+    _persistActiveSnapshot();
   }
 
   Future<void> _finishAndSaveRun() async {
+    if (_runState == _RunState.running && _segmentStartedAtMillis > 0) {
+      _accumulatedMillis += math.max(0, DateTime.now().millisecondsSinceEpoch - _segmentStartedAtMillis);
+      _segmentStartedAtMillis = 0;
+    }
+    _elapsedSeconds = _currentElapsedSeconds;
     _timer?.cancel();
-    _gpsSub?.cancel();
-    _stepSub?.cancel();
+    _timer = null;
+    await _gpsSub?.cancel();
+    _gpsSub = null;
+    await _stepSub?.cancel();
+    _stepSub = null;
+    if (HiveService.isAutoPlayMusicOnRun()) {
+      MusicBridgeService.pauseIfPlaying();
+    }
 
     final durationSec = _elapsedSeconds;
     final distKm = double.parse(_distanceKm.toStringAsFixed(2));
@@ -141,7 +288,7 @@ class _RunningScreenState extends State<RunningScreen> {
         'id': 'run_${DateTime.now().millisecondsSinceEpoch}',
         'start_time': start.toIso8601String(),
         'end_time': DateTime.now().toIso8601String(),
-        'mode': _mode == _RunMode.gpsOutdoor ? 'GPS Outdoor' : 'Indoor Stride',
+        'mode': 'GPS Outdoor',
         'distance_km': distKm,
         'duration_seconds': durationSec,
         'pace_per_km': pace,
@@ -152,6 +299,10 @@ class _RunningScreenState extends State<RunningScreen> {
       await HiveService.saveRunSession(savedRun);
     }
 
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      await HiveService.clearActiveRunSnapshot();
+    }
+
     if (!mounted) return;
     final savedMsg = savedRun != null
         ? 'Run saved: ${distKm.toStringAsFixed(2)} km in $_formattedDuration'
@@ -160,9 +311,12 @@ class _RunningScreenState extends State<RunningScreen> {
     setState(() {
       _runState = _RunState.idle;
       _sessionStartTime = null;
+      _accumulatedMillis = 0;
+      _segmentStartedAtMillis = 0;
       _elapsedSeconds = 0;
       _distanceMeters = 0.0;
       _runSteps = 0;
+      _todayStepsAtRunStart = null;
       _lastPosition = null;
       _lastRawSteps = null;
       _routePoints.clear();
@@ -194,9 +348,43 @@ class _RunningScreenState extends State<RunningScreen> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted && _runState == _RunState.running) {
-        setState(() => _elapsedSeconds++);
+        final realSeconds = _currentElapsedSeconds;
+        if (realSeconds != _elapsedSeconds) {
+          setState(() => _elapsedSeconds = realSeconds);
+        }
       }
     });
+  }
+
+  LocationSettings _buildLocationSettings() {
+    if (!kIsWeb && Platform.isAndroid) {
+      return AndroidSettings(
+        accuracy: LocationAccuracy.bestForNavigation,
+        distanceFilter: 3,
+        intervalDuration: const Duration(seconds: 2),
+        foregroundNotificationConfig: const ForegroundNotificationConfig(
+          notificationTitle: 'Ruvanta Run Active',
+          notificationText: 'Tracking GPS route, distance & pace in background',
+          notificationChannelName: 'Ruvanta Run Tracker',
+          enableWakeLock: true,
+          setOngoing: true,
+        ),
+      );
+    }
+    if (!kIsWeb && (Platform.isIOS || Platform.isMacOS)) {
+      return AppleSettings(
+        accuracy: LocationAccuracy.bestForNavigation,
+        activityType: ActivityType.fitness,
+        distanceFilter: 3,
+        pauseLocationUpdatesAutomatically: false,
+        allowBackgroundLocationUpdates: true,
+        showBackgroundLocationIndicator: true,
+      );
+    }
+    return const LocationSettings(
+      accuracy: LocationAccuracy.bestForNavigation,
+      distanceFilter: 3,
+    );
   }
 
   void _startSensors() {
@@ -205,41 +393,39 @@ class _RunningScreenState extends State<RunningScreen> {
     _gpsSub?.cancel();
     _stepSub?.cancel();
 
-    if (_mode == _RunMode.gpsOutdoor) {
-      _gpsSub = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.bestForNavigation,
-          distanceFilter: 5,
-        ),
-      ).listen(
-        (pos) {
-          if (!mounted || _runState != _RunState.running) return;
-          if (_lastPosition == null) {
+    _gpsSub = Geolocator.getPositionStream(
+      locationSettings: _buildLocationSettings(),
+    ).listen(
+      (pos) {
+        if (!mounted || _runState != _RunState.running) return;
+        if (_lastPosition == null) {
+          _routePoints.add({'lat': pos.latitude, 'lng': pos.longitude});
+          _persistActiveSnapshot();
+        } else {
+          final delta = Geolocator.distanceBetween(
+            _lastPosition!.latitude,
+            _lastPosition!.longitude,
+            pos.latitude,
+            pos.longitude,
+          );
+          // Filter tiny GPS drift (< 1.5m) and unrealistic teleport spikes (> 80m)
+          if (delta >= 1.5 && delta <= 80.0) {
+            setState(() => _distanceMeters += delta);
             _routePoints.add({'lat': pos.latitude, 'lng': pos.longitude});
-          } else {
-            final delta = Geolocator.distanceBetween(
-              _lastPosition!.latitude,
-              _lastPosition!.longitude,
-              pos.latitude,
-              pos.longitude,
-            );
-            // Filter tiny GPS drift (< 1.5m) and unrealistic teleport spikes (> 80m)
-            if (delta >= 1.5 && delta <= 80.0) {
-              setState(() => _distanceMeters += delta);
-              _routePoints.add({'lat': pos.latitude, 'lng': pos.longitude});
-            }
+            _persistActiveSnapshot();
           }
-          _lastPosition = pos;
-        },
-        onError: (e) {
-          if (mounted) {
-            setState(() => _statusNote = 'GPS signal weak — keep moving outdoors');
-          }
-        },
-      );
-    }
+        }
+        _lastPosition = pos;
+      },
+      onError: (e) {
+        debugPrint('[RunningScreen] GPS stream error: $e');
+        if (mounted) {
+          setState(() => _statusNote = 'GPS signal weak — keep moving outdoors');
+        }
+      },
+    );
 
-    // Always listen to pedometer if available to count steps (and distance in indoor mode)
+    // Listen to hardware pedometer to record running step count alongside GPS
     _stepSub = Pedometer.stepCountStream.listen(
       (event) {
         if (!mounted || _runState != _RunState.running) return;
@@ -252,9 +438,6 @@ class _RunningScreenState extends State<RunningScreen> {
         if (deltaSteps > 0 && deltaSteps < 200) {
           setState(() {
             _runSteps += deltaSteps;
-            if (_mode == _RunMode.indoorStride) {
-              _distanceMeters += deltaSteps * _runningStrideMeters;
-            }
           });
         }
       },
@@ -287,12 +470,12 @@ class _RunningScreenState extends State<RunningScreen> {
         backgroundColor: AppColors.surface,
         elevation: 0,
         title: Text('Run & Distance', style: AppTypography.headlineLg),
-        actions: [
+        actions: const [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: EdgeInsets.only(right: 16),
             child: AurumPill(
-              label: _mode == _RunMode.gpsOutdoor ? 'GPS READY' : 'INDOOR STRIDE',
-              style: _mode == _RunMode.gpsOutdoor ? PillStyle.emerald : PillStyle.gold,
+              label: 'GPS READY',
+              style: PillStyle.emerald,
             ),
           ),
         ],
@@ -306,37 +489,6 @@ class _RunningScreenState extends State<RunningScreen> {
           return ListView(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             children: [
-              // Mode Toggle (Full Pill Segmented Switch)
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: BorderRadius.circular(9999),
-                  border: Border.all(color: AppColors.cardBorder),
-                ),
-                child: Row(
-                  children: [
-                    _ModeChip(
-                      label: 'OUTDOOR (GPS)',
-                      icon: LucideIcons.navigation,
-                      selected: _mode == _RunMode.gpsOutdoor,
-                      onTap: _runState == _RunState.idle
-                          ? () => setState(() => _mode = _RunMode.gpsOutdoor)
-                          : null,
-                    ),
-                    _ModeChip(
-                      label: 'INDOOR / TREADMILL',
-                      icon: LucideIcons.footprints,
-                      selected: _mode == _RunMode.indoorStride,
-                      onTap: _runState == _RunState.idle
-                          ? () => setState(() => _mode = _RunMode.indoorStride)
-                          : null,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
               // Live Distance & Pace HUD
               AurumCard(
                 borderColor: _runState == _RunState.running
@@ -420,7 +572,11 @@ class _RunningScreenState extends State<RunningScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
+
+              // Minimal Run Soundtrack / Music Control Strip
+              const RunMusicStrip(),
+              const SizedBox(height: 16),
 
               // Weekly Run Summary
               Row(
@@ -539,55 +695,6 @@ class _RunningScreenState extends State<RunningScreen> {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-class _ModeChip extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback? onTap;
-
-  const _ModeChip({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.cardHigh : Colors.transparent,
-            borderRadius: BorderRadius.circular(9999),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 14, color: selected ? AppColors.gold : AppColors.textSecondary),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelSm.copyWith(
-                    fontSize: 10,
-                    color: selected ? AppColors.gold : AppColors.textSecondary,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

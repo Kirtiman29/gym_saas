@@ -151,7 +151,14 @@ class _CustomWorkoutBuilderSheetState extends State<CustomWorkoutBuilderSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Build Custom Workout', style: AppTypography.headlineMd),
+                  Expanded(
+                    child: Text(
+                      'Build Custom Workout',
+                      style: AppTypography.headlineMd,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   Text(
                     '${_selectedExercises.length} selected',
                     style: AppTypography.labelSm.copyWith(color: AppColors.gold),
@@ -372,7 +379,10 @@ class _CustomWorkoutBuilderSheetState extends State<CustomWorkoutBuilderSheet> {
                       height: 48,
                       child: OutlinedButton(
                         onPressed: () => _saveWorkout(startNow: false),
-                        child: const Text('Save Template'),
+                        child: const FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text('Save Template'),
+                        ),
                       ),
                     ),
                   ),

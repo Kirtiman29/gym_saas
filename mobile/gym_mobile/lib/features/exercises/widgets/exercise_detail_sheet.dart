@@ -160,12 +160,15 @@ class ExerciseDetailSheet extends StatelessWidget {
                     children: [
                       const Icon(LucideIcons.flame, size: 16, color: AppColors.emerald),
                       const SizedBox(width: 6),
-                      Text(
-                        'ANATOMICAL TARGETS',
-                        style: AppTypography.labelSm.copyWith(
-                          color: AppColors.emerald,
-                          letterSpacing: 1.0,
-                          fontWeight: FontWeight.w700,
+                      Expanded(
+                        child: Text(
+                          'ANATOMICAL TARGETS',
+                          style: AppTypography.labelSm.copyWith(
+                            color: AppColors.emerald,
+                            letterSpacing: 1.0,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],

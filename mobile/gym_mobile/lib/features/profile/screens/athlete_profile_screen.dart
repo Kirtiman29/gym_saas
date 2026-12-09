@@ -64,7 +64,7 @@ class AthleteProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
 
-          // HERO GATEWAY: Member of an Aurum Partner Gym?
+          // HERO GATEWAY: Member of a Ruvanta Partner Gym?
           AurumCard(
             borderColor: AppColors.borderGold,
             backgroundColor: AppColors.surface,
@@ -86,7 +86,7 @@ class AthleteProfileScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Text('Member of an Aurum Partner Gym?', style: AppTypography.headlineSm),
+                Text('Member of a Ruvanta Partner Gym?', style: AppTypography.headlineSm),
                 const SizedBox(height: 6),
                 Text(
                   'Connect your club account to instantly unlock contactless NFC/QR turnstile access, direct split sync with coaches, and consolidated billing.',

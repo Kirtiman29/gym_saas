@@ -19,8 +19,9 @@ class BodyVitalsBmiView extends StatefulWidget {
 
 class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
     with SingleTickerProviderStateMixin {
-  // Unit System: 0 = Metric (cm, kg), 1 = Imperial (ft/in, lbs)
-  int _unitSystem = 0;
+  // Independent per-field unit flags (also synced by top Metric/Imperial toggle)
+  bool _heightInCm = true;
+  bool _weightInKg = true;
 
   // Stored values in Metric
   late double _heightCm;
@@ -29,6 +30,12 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
   bool _isMale = true;
   double _activityFactor = 1.55; // Moderate 3-5x/wk gym training
   bool _isSaved = false;
+
+  late final TextEditingController _heightCmController;
+  late final TextEditingController _heightFtController;
+  late final TextEditingController _heightInController;
+  late final TextEditingController _weightController;
+  late final TextEditingController _ageController;
 
   // Semi-Circle Arrow Sweep Animation
   late AnimationController _arrowAnimController;
@@ -42,10 +49,17 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
   void initState() {
     super.initState();
     final profile = HiveService.getUserProfile();
-    _heightCm = ((profile['height_cm'] as num?)?.toDouble() ?? 178.0).clamp(120.0, 230.0);
-    _weightKg = ((profile['weight_kg'] as num?)?.toDouble() ?? 72.0).clamp(35.0, 200.0);
-    _age = ((profile['age'] as num?)?.toInt() ?? 26).clamp(14, 85);
+    _heightCm = ((profile['height_cm'] as num?)?.toDouble() ?? 178.0).clamp(100.0, 250.0);
+    _weightKg = ((profile['weight_kg'] as num?)?.toDouble() ?? 72.0).clamp(25.0, 250.0);
+    _age = ((profile['age'] as num?)?.toInt() ?? 26).clamp(12, 95);
     _isMale = (profile['gender'] as String? ?? 'male').toLowerCase() != 'female';
+
+    _heightCmController = TextEditingController();
+    _heightFtController = TextEditingController();
+    _heightInController = TextEditingController();
+    _weightController = TextEditingController();
+    _ageController = TextEditingController(text: '$_age');
+    _syncControllersFromMetric();
 
     final initialBmi = _computeRawBmi(_heightCm, _weightKg);
     _targetBmi = initialBmi;
@@ -74,8 +88,94 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
     });
   }
 
+  void _syncControllersFromMetric() {
+    _heightCmController.text = _heightCm.round().toString();
+    final totalInches = (_heightCm / 2.54).round();
+    final feet = totalInches ~/ 12;
+    final inches = totalInches % 12;
+    _heightFtController.text = '$feet';
+    _heightInController.text = '$inches';
+    _weightController.text = _weightInKg
+        ? _weightKg.toStringAsFixed(1)
+        : (_weightKg * 2.20462).toStringAsFixed(1);
+    _ageController.text = '$_age';
+  }
+
+  void _onMetricHeightChanged(String value) {
+    final parsed = double.tryParse(value.trim());
+    if (parsed == null || parsed <= 0) return;
+    setState(() {
+      _heightCm = parsed.clamp(100.0, 250.0);
+      _isSaved = false;
+    });
+  }
+
+  void _onImperialHeightChanged() {
+    final ft = int.tryParse(_heightFtController.text.trim()) ?? 0;
+    final inch = double.tryParse(_heightInController.text.trim()) ?? 0.0;
+    final totalCm = ((ft * 12) + inch) * 2.54;
+    if (totalCm <= 0) return;
+    setState(() {
+      _heightCm = totalCm.clamp(100.0, 250.0);
+      _isSaved = false;
+    });
+  }
+
+  void _onWeightChanged(String value) {
+    final parsed = double.tryParse(value.trim());
+    if (parsed == null || parsed <= 0) return;
+    final kg = _weightInKg ? parsed : (parsed / 2.20462);
+    setState(() {
+      _weightKg = kg.clamp(25.0, 250.0);
+      _isSaved = false;
+    });
+  }
+
+  void _onAgeChanged(String value) {
+    final parsed = int.tryParse(value.trim());
+    if (parsed == null || parsed <= 0) return;
+    setState(() {
+      _age = parsed.clamp(12, 95);
+      _isSaved = false;
+    });
+  }
+
+  void _switchUnitSystem(int system) {
+    final wantMetric = system == 0;
+    if (_heightInCm == wantMetric && _weightInKg == wantMetric) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _heightInCm = wantMetric;
+      _weightInKg = wantMetric;
+      _syncControllersFromMetric();
+    });
+  }
+
+  void _setHeightUnit(bool inCm) {
+    if (_heightInCm == inCm) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _heightInCm = inCm;
+      _syncControllersFromMetric();
+    });
+  }
+
+  void _setWeightUnit(bool inKg) {
+    if (_weightInKg == inKg) return;
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _weightInKg = inKg;
+      _syncControllersFromMetric();
+    });
+  }
+
   @override
   void dispose() {
+    _heightCmController.dispose();
+    _heightFtController.dispose();
+    _heightInController.dispose();
+    _weightController.dispose();
+    _ageController.dispose();
     _arrowAnimController.dispose();
     super.dispose();
   }
@@ -88,6 +188,7 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
 
   // Trigger Arrow sweep calculation on button click
   void _calculateBmiWithArrow() {
+    FocusScope.of(context).unfocus();
     HapticFeedback.mediumImpact();
     final newTarget = _computeRawBmi(_heightCm, _weightKg);
 
@@ -159,6 +260,21 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
     return PillStyle.crimson;
   }
 
+  String _buildConciseStatusText(double bmi) {
+    final unit = _weightInKg ? 'kg' : 'lbs';
+    final factor = _weightInKg ? 1.0 : 2.20462;
+    if (bmi < 18.5) {
+      final delta = ((_idealWeightMin - _weightKg) * factor).clamp(0.1, 200.0);
+      return 'Underweight • ~${delta.toStringAsFixed(1)} $unit below healthy range';
+    }
+    if (bmi < 25.0) {
+      return 'Normal • Right in your healthy weight range';
+    }
+    final delta = ((_weightKg - _idealWeightMax) * factor).clamp(0.1, 300.0);
+    final label = bmi < 30.0 ? 'Overweight' : 'Obese';
+    return '$label • ~${delta.toStringAsFixed(1)} $unit above healthy range';
+  }
+
   Future<void> _saveToProfile() async {
     final profile = HiveService.getUserProfile();
     profile['height_cm'] = _heightCm.round();
@@ -203,12 +319,6 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
   Widget build(BuildContext context) {
     final weeklyMetrics = HiveService.getLast7DaysMetrics();
 
-    // Imperial conversions
-    final weightLbs = _weightKg * 2.20462;
-    final totalInches = _heightCm / 2.54;
-    final feet = totalInches ~/ 12;
-    final inches = (totalInches % 12).round();
-
     final activeColor = _getBmiColor(_currentAnimatedBmi);
     final activeCategory = _getBmiCategory(_currentAnimatedBmi);
     final activePillStyle = _getPillStyle(_currentAnimatedBmi);
@@ -231,11 +341,11 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                   children: [
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => setState(() => _unitSystem = 0),
+                        onTap: () => _switchUnitSystem(0),
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 6),
                           decoration: BoxDecoration(
-                            color: _unitSystem == 0 ? AppColors.gold : Colors.transparent,
+                            color: (_heightInCm && _weightInKg) ? AppColors.gold : Colors.transparent,
                             borderRadius: BorderRadius.circular(7),
                           ),
                           alignment: Alignment.center,
@@ -244,7 +354,7 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: _unitSystem == 0 ? Colors.black : AppColors.textSecondary,
+                              color: (_heightInCm && _weightInKg) ? Colors.black : AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -252,11 +362,11 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                     ),
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => setState(() => _unitSystem = 1),
+                        onTap: () => _switchUnitSystem(1),
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 6),
                           decoration: BoxDecoration(
-                            color: _unitSystem == 1 ? AppColors.gold : Colors.transparent,
+                            color: (!_heightInCm && !_weightInKg) ? AppColors.gold : Colors.transparent,
                             borderRadius: BorderRadius.circular(7),
                           ),
                           alignment: Alignment.center,
@@ -265,7 +375,7 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: _unitSystem == 1 ? Colors.black : AppColors.textSecondary,
+                              color: (!_heightInCm && !_weightInKg) ? Colors.black : AppColors.textSecondary,
                             ),
                           ),
                         ),
@@ -343,23 +453,32 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                   Expanded(
                     child: Row(
                       children: [
-                        Icon(LucideIcons.gauge, size: 16, color: activeColor),
+                        Icon(LucideIcons.gauge, size: 15, color: activeColor),
                         const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            'Body Mass Index (BMI)',
-                            style: AppTypography.headlineSm,
-                            overflow: TextOverflow.ellipsis,
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'Body Mass Index (BMI)',
+                              style: AppTypography.headlineSm.copyWith(fontSize: 14),
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 8),
-                  AnimatedOpacity(
-                    opacity: _hasCalculated ? 1.0 : 0.4,
-                    duration: const Duration(milliseconds: 300),
-                    child: AurumPill(label: activeCategory, style: activePillStyle),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: AnimatedOpacity(
+                        opacity: _hasCalculated ? 1.0 : 0.4,
+                        duration: const Duration(milliseconds: 300),
+                        child: AurumPill(label: activeCategory, style: activePillStyle),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -377,52 +496,85 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                 ),
               ),
 
-              // Animated BMI Value Display
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    _currentAnimatedBmi.toStringAsFixed(1),
-                    style: AppTypography.metricHero.copyWith(
-                      color: activeColor,
-                      fontSize: 44,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
-                    ),
+              // Minimal 4-Color Zone Legend (matches gauge arcs)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 12),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _BmiZoneLegendChip(
+                        color: AppColors.cyanWater,
+                        label: 'Under',
+                        isActive: _currentAnimatedBmi < 18.5,
+                      ),
+                      const SizedBox(width: 6),
+                      _BmiZoneLegendChip(
+                        color: AppColors.emeraldBright,
+                        label: 'Normal',
+                        isActive: _currentAnimatedBmi >= 18.5 && _currentAnimatedBmi < 25.0,
+                      ),
+                      const SizedBox(width: 6),
+                      _BmiZoneLegendChip(
+                        color: AppColors.gold,
+                        label: 'Over',
+                        isActive: _currentAnimatedBmi >= 25.0 && _currentAnimatedBmi < 30.0,
+                      ),
+                      const SizedBox(width: 6),
+                      _BmiZoneLegendChip(
+                        color: AppColors.crimson,
+                        label: 'Obese',
+                        isActive: _currentAnimatedBmi >= 30.0,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    'BMI',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: activeColor.withValues(alpha: 0.8),
-                    ),
-                  ),
-                ],
+                ),
               ),
-              const SizedBox(height: 4),
 
-              // Status message
+              // Animated BMI Value Display
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      _currentAnimatedBmi.toStringAsFixed(1),
+                      style: AppTypography.metricHero.copyWith(
+                        color: activeColor,
+                        fontSize: 44,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'BMI',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: activeColor.withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+
+              // Concise, plain-language status message with weight delta
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
-                  _currentAnimatedBmi < 18.5
-                      ? 'Underweight • Caloric surplus & hypertrophy focus suggested.'
-                      : (_currentAnimatedBmi < 25.0
-                          ? 'Optimal Athletic Zone • Prime lean mass balance (18.5 – 24.9).'
-                          : (_currentAnimatedBmi < 30.0
-                              ? 'Overweight • Lean mass or moderate caloric surplus threshold.'
-                              : 'Obese Range • Targeted caloric deficit & conditioning recommended.')),
+                  _buildConciseStatusText(_currentAnimatedBmi),
                   style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary),
                   textAlign: TextAlign.center,
                 ),
               ),
               const SizedBox(height: 14),
 
-              // Ideal Weight Zone Callout
+              // Healthy Weight Range Callout
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
@@ -431,15 +583,17 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                   border: Border.all(color: AppColors.cardBorder),
                 ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(LucideIcons.info, size: 14, color: AppColors.gold),
                     const SizedBox(width: 8),
-                    Expanded(
+                    Flexible(
                       child: Text(
-                        _unitSystem == 0
-                            ? 'Ideal Healthy Weight for your height: ${_idealWeightMin.toStringAsFixed(1)} – ${_idealWeightMax.toStringAsFixed(1)} kg'
-                            : 'Ideal Healthy Weight: ${(_idealWeightMin * 2.20462).toStringAsFixed(0)} – ${(_idealWeightMax * 2.20462).toStringAsFixed(0)} lbs',
-                        style: const TextStyle(fontSize: 10.5, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        _weightInKg
+                            ? 'Healthy Weight: ${_idealWeightMin.toStringAsFixed(1)} – ${_idealWeightMax.toStringAsFixed(1)} kg'
+                            : 'Healthy Weight: ${(_idealWeightMin * 2.20462).toStringAsFixed(0)} – ${(_idealWeightMax * 2.20462).toStringAsFixed(0)} lbs',
+                        style: const TextStyle(fontSize: 11, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -450,180 +604,148 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
         ),
         const SizedBox(height: 16),
 
-        // 3. Interactive Height & Weight Adjusters + Calculate Button
+        // 3. Minimal Direct-Entry Body Vitals Card (No Sliders)
         AurumCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Interactive Vitals Tuner', style: AppTypography.headlineSm),
-              const SizedBox(height: 4),
-              Text('Slide or step to tune height, weight, and age.', style: AppTypography.bodySm),
-              const SizedBox(height: 16),
-
-              // Height Tuner
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(LucideIcons.ruler, size: 14, color: AppColors.gold),
-                      const SizedBox(width: 6),
-                      Text('Height', style: AppTypography.labelMd),
-                    ],
-                  ),
-                  Text(
-                    _unitSystem == 0 ? '${_heightCm.toInt()} cm' : "$feet' $inches\"",
-                    style: AppTypography.headlineSm.copyWith(color: AppColors.gold, fontWeight: FontWeight.w800),
-                  ),
-                ],
-              ),
-              SliderTheme(
-                data: SliderThemeData(
-                  trackHeight: 3,
-                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-                  activeTrackColor: AppColors.gold,
-                  inactiveTrackColor: AppColors.cardHigh,
-                  thumbColor: AppColors.gold,
-                  overlayColor: AppColors.gold.withValues(alpha: 0.15),
-                ),
-                child: Slider(
-                  value: _heightCm,
-                  min: 130.0,
-                  max: 220.0,
-                  divisions: 90,
-                  onChanged: (val) {
-                    setState(() {
-                      _heightCm = val;
-                      _isSaved = false;
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Weight Tuner
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(LucideIcons.dumbbell, size: 14, color: AppColors.emeraldBright),
-                      const SizedBox(width: 6),
-                      Text('Body Weight', style: AppTypography.labelMd),
-                    ],
-                  ),
-                  Text(
-                    _unitSystem == 0
-                        ? '${_weightKg.toStringAsFixed(1)} kg'
-                        : '${weightLbs.toStringAsFixed(1)} lbs',
-                    style: AppTypography.headlineSm.copyWith(color: AppColors.emeraldBright, fontWeight: FontWeight.w800),
-                  ),
-                ],
-              ),
-              SliderTheme(
-                data: SliderThemeData(
-                  trackHeight: 3,
-                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-                  activeTrackColor: AppColors.emeraldBright,
-                  inactiveTrackColor: AppColors.cardHigh,
-                  thumbColor: AppColors.emeraldBright,
-                  overlayColor: AppColors.emeraldBright.withValues(alpha: 0.15),
-                ),
-                child: Slider(
-                  value: _weightKg,
-                  min: 40.0,
-                  max: 160.0,
-                  divisions: 240,
-                  onChanged: (val) {
-                    setState(() {
-                      _weightKg = val;
-                      _isSaved = false;
-                    });
-                  },
-                ),
-              ),
-              const SizedBox(height: 14),
-
-              // Age & Training Intensity Selectors
-              Row(
-                children: [
-                  // Age Counter
                   Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.cardBorder),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text('AGE', style: TextStyle(fontSize: 8.5, color: AppColors.textMuted, fontWeight: FontWeight.w800)),
-                          const SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text('$_age yrs', style: AppTypography.headlineSm.copyWith(fontSize: 13)),
-                              Row(
-                                children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      if (_age > 15) setState(() => _age--);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.cardHigh,
-                                        borderRadius: BorderRadius.circular(5),
-                                      ),
-                                      child: const Icon(LucideIcons.minus, size: 12, color: AppColors.textPrimary),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  GestureDetector(
-                                    onTap: () {
-                                      if (_age < 85) setState(() => _age++);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.cardHigh,
-                                        borderRadius: BorderRadius.circular(5),
-                                      ),
-                                      child: const Icon(LucideIcons.plus, size: 12, color: AppColors.textPrimary),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                    child: Text(
+                      'Body Vitals',
+                      style: AppTypography.headlineSm,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   const SizedBox(width: 8),
+                  Text(
+                    'DIRECT ENTRY',
+                    style: AppTypography.labelSm.copyWith(
+                      fontSize: 9,
+                      color: AppColors.gold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text('Enter your height, body weight, and age.', style: AppTypography.bodySm),
+              const SizedBox(height: 16),
+
+              // Height & Body Weight Direct Inputs (with inline cm/ft & kg/lbs switches)
+              Row(
+                children: [
+                  Expanded(
+                    child: _heightInCm
+                        ? _MinimalVitalInputField(
+                            key: const Key('height_cm_input'),
+                            label: 'HEIGHT',
+                            unit: 'cm',
+                            icon: LucideIcons.ruler,
+                            accentColor: AppColors.gold,
+                            controller: _heightCmController,
+                            allowDecimal: false,
+                            onChanged: _onMetricHeightChanged,
+                            unitToggle: _InlineUnitToggle(
+                              firstLabel: 'cm',
+                              secondLabel: 'ft',
+                              firstSelected: true,
+                              accentColor: AppColors.gold,
+                              onSelectFirst: () => _setHeightUnit(true),
+                              onSelectSecond: () => _setHeightUnit(false),
+                            ),
+                          )
+                        : _ImperialHeightInputField(
+                            ftController: _heightFtController,
+                            inController: _heightInController,
+                            onChanged: _onImperialHeightChanged,
+                            unitToggle: _InlineUnitToggle(
+                              firstLabel: 'cm',
+                              secondLabel: 'ft',
+                              firstSelected: false,
+                              accentColor: AppColors.gold,
+                              onSelectFirst: () => _setHeightUnit(true),
+                              onSelectSecond: () => _setHeightUnit(false),
+                            ),
+                          ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _MinimalVitalInputField(
+                      key: const Key('weight_input'),
+                      label: 'WEIGHT',
+                      unit: _weightInKg ? 'kg' : 'lbs',
+                      icon: LucideIcons.scale,
+                      accentColor: AppColors.emeraldBright,
+                      controller: _weightController,
+                      allowDecimal: true,
+                      onChanged: _onWeightChanged,
+                      unitToggle: _InlineUnitToggle(
+                        firstLabel: 'kg',
+                        secondLabel: 'lbs',
+                        firstSelected: _weightInKg,
+                        accentColor: AppColors.emeraldBright,
+                        onSelectFirst: () => _setWeightUnit(true),
+                        onSelectSecond: () => _setWeightUnit(false),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+
+              // Age Input & Training Intensity Selector
+              Row(
+                children: [
+                  Expanded(
+                    child: _MinimalVitalInputField(
+                      key: const Key('age_input'),
+                      label: 'AGE',
+                      unit: 'yrs',
+                      icon: LucideIcons.calendar,
+                      accentColor: AppColors.textPrimary,
+                      controller: _ageController,
+                      allowDecimal: false,
+                      onChanged: _onAgeChanged,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
 
                   // Training Intensity Multiplier
                   Expanded(
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
                         color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: AppColors.cardBorder),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('INTENSITY', style: TextStyle(fontSize: 8.5, color: AppColors.textMuted, fontWeight: FontWeight.w800)),
+                          const Text(
+                            'INTENSITY',
+                            style: TextStyle(
+                              fontSize: 9,
+                              color: AppColors.textMuted,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.7,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
                           DropdownButton<double>(
                             value: _activityFactor,
                             isDense: true,
                             isExpanded: true,
                             underline: const SizedBox(),
                             dropdownColor: AppColors.cardHigh,
-                            style: AppTypography.labelMd.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 11),
+                            style: AppTypography.labelMd.copyWith(
+                              color: AppColors.gold,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 12,
+                            ),
                             items: const [
                               DropdownMenuItem(value: 1.2, child: Text('Light (1-2x/wk)')),
                               DropdownMenuItem(value: 1.55, child: Text('Moderate (3-5x)')),
@@ -645,7 +767,7 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
               // Calculate BMI Action Button (Arrow sweeps smoothly on tap)
               SizedBox(
                 width: double.infinity,
-                height: 48,
+                height: 46,
                 child: ElevatedButton.icon(
                   onPressed: _calculateBmiWithArrow,
                   style: ElevatedButton.styleFrom(
@@ -657,7 +779,7 @@ class _BodyVitalsBmiViewState extends State<BodyVitalsBmiView>
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  icon: const Icon(LucideIcons.gauge, size: 18, color: AppColors.gold),
+                  icon: const Icon(LucideIcons.gauge, size: 17, color: AppColors.gold),
                   label: const Text(
                     'Calculate BMI',
                     style: TextStyle(
@@ -875,8 +997,8 @@ class _BmiSemiCircleGaugePainter extends CustomPainter {
     final cx = size.width / 2;
     final cy = size.height - 18;
     final center = Offset(cx, cy);
-    final radius = math.min((size.width / 2) - 28, 115.0);
-    const strokeWidth = 14.0;
+    final radius = math.min((size.width / 2) - 42, 108.0);
+    const strokeWidth = 11.0;
 
     // 1. Dark background track arc
     final bgPaint = Paint()
@@ -942,12 +1064,12 @@ class _BmiSemiCircleGaugePainter extends CustomPainter {
       canvas.drawLine(p1, p2, tickPaint);
     }
 
-    // 4. Arc Boundary Numerical Text Labels
+    // 4. Arc Boundary Numerical Text Labels (clamped within canvas width to avoid edge clipping)
     final labels = [
-      _LabelData(text: '<18.5', angle: math.pi + 0.12, color: AppColors.cyanWater),
+      _LabelData(text: '<18.5', angle: math.pi + 0.08, color: AppColors.cyanWater),
       _LabelData(text: '18.5–24.9', angle: math.pi + (0.33 * math.pi), color: AppColors.emeraldBright),
-      _LabelData(text: '25–29.9', angle: math.pi + (0.62 * math.pi), color: AppColors.gold),
-      _LabelData(text: '30+', angle: 2 * math.pi - 0.12, color: AppColors.crimson),
+      _LabelData(text: '25–29.9', angle: math.pi + (0.65 * math.pi), color: AppColors.gold),
+      _LabelData(text: '30+', angle: 2 * math.pi - 0.08, color: AppColors.crimson),
     ];
 
     for (final ld in labels) {
@@ -963,8 +1085,10 @@ class _BmiSemiCircleGaugePainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
 
-      final labelRadius = radius + 15;
-      final lx = center.dx + labelRadius * math.cos(ld.angle) - (tp.width / 2);
+      final labelRadius = radius + 17;
+      final rawX = center.dx + labelRadius * math.cos(ld.angle) - (tp.width / 2);
+      final maxX = math.max(4.0, size.width - tp.width - 4.0);
+      final lx = rawX.clamp(4.0, maxX).toDouble();
       final ly = center.dy + labelRadius * math.sin(ld.angle) - (tp.height / 2);
       tp.paint(canvas, Offset(lx, ly));
     }
@@ -1079,30 +1203,360 @@ class _MetabolicTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 3),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                value,
-                style: AppTypography.headlineSm.copyWith(
-                  color: accentColor,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  value,
+                  style: AppTypography.headlineSm.copyWith(
+                    color: accentColor,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                unit,
-                style: const TextStyle(fontSize: 9, color: AppColors.textSecondary, fontWeight: FontWeight.w700),
-              ),
-            ],
+                const SizedBox(width: 4),
+                Text(
+                  unit,
+                  style: const TextStyle(fontSize: 9, color: AppColors.textSecondary, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 1),
           Text(
             subtext,
             style: const TextStyle(fontSize: 8.5, color: AppColors.textSecondary),
             overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MinimalVitalInputField extends StatelessWidget {
+  final String label;
+  final String unit;
+  final IconData icon;
+  final Color accentColor;
+  final TextEditingController controller;
+  final bool allowDecimal;
+  final ValueChanged<String> onChanged;
+  final Widget? unitToggle;
+
+  const _MinimalVitalInputField({
+    super.key,
+    required this.label,
+    required this.unit,
+    required this.icon,
+    required this.accentColor,
+    required this.controller,
+    required this.allowDecimal,
+    required this.onChanged,
+    this.unitToggle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 12, color: accentColor),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 9,
+                    color: AppColors.textMuted,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              if (unitToggle != null) ...[
+                const SizedBox(width: 4),
+                unitToggle!,
+              ],
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  keyboardType: TextInputType.numberWithOptions(decimal: allowDecimal),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(
+                      allowDecimal ? RegExp(r'^\d{0,3}(\.\d{0,1})?') : RegExp(r'^\d{0,3}'),
+                    ),
+                  ],
+                  onChanged: onChanged,
+                  style: AppTypography.metricMd.copyWith(
+                    color: accentColor,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                    border: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Text(
+                unit,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ImperialHeightInputField extends StatelessWidget {
+  final TextEditingController ftController;
+  final TextEditingController inController;
+  final VoidCallback onChanged;
+  final Widget unitToggle;
+
+  const _ImperialHeightInputField({
+    required this.ftController,
+    required this.inController,
+    required this.onChanged,
+    required this.unitToggle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(LucideIcons.ruler, size: 12, color: AppColors.gold),
+              const SizedBox(width: 4),
+              const Expanded(
+                child: Text(
+                  'HEIGHT',
+                  style: TextStyle(
+                    fontSize: 9,
+                    color: AppColors.textMuted,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 4),
+              unitToggle,
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('height_ft_input'),
+                  controller: ftController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d{0,1}'))],
+                  onChanged: (_) => onChanged(),
+                  style: AppTypography.metricMd.copyWith(
+                    color: AppColors.gold,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              const Text(
+                'ft',
+                style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  key: const Key('height_in_input'),
+                  controller: inController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d{0,2}'))],
+                  onChanged: (_) => onChanged(),
+                  style: AppTypography.metricMd.copyWith(
+                    color: AppColors.gold,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    contentPadding: EdgeInsets.zero,
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              const Text(
+                'in',
+                style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InlineUnitToggle extends StatelessWidget {
+  final String firstLabel;
+  final String secondLabel;
+  final bool firstSelected;
+  final Color accentColor;
+  final VoidCallback onSelectFirst;
+  final VoidCallback onSelectSecond;
+
+  const _InlineUnitToggle({
+    required this.firstLabel,
+    required this.secondLabel,
+    required this.firstSelected,
+    required this.accentColor,
+    required this.onSelectFirst,
+    required this.onSelectSecond,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: AppColors.canvas,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          GestureDetector(
+            onTap: onSelectFirst,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: firstSelected ? accentColor.withValues(alpha: 0.22) : Colors.transparent,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                firstLabel,
+                style: TextStyle(
+                  fontSize: 8.5,
+                  fontWeight: FontWeight.w800,
+                  color: firstSelected ? accentColor : AppColors.textMuted,
+                ),
+              ),
+            ),
+          ),
+          GestureDetector(
+            onTap: onSelectSecond,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: !firstSelected ? accentColor.withValues(alpha: 0.22) : Colors.transparent,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                secondLabel,
+                style: TextStyle(
+                  fontSize: 8.5,
+                  fontWeight: FontWeight.w800,
+                  color: !firstSelected ? accentColor : AppColors.textMuted,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BmiZoneLegendChip extends StatelessWidget {
+  final Color color;
+  final String label;
+  final bool isActive;
+
+  const _BmiZoneLegendChip({
+    required this.color,
+    required this.label,
+    required this.isActive,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      decoration: BoxDecoration(
+        color: isActive ? color.withValues(alpha: 0.14) : Colors.transparent,
+        borderRadius: BorderRadius.circular(9999),
+        border: Border.all(
+          color: isActive ? color.withValues(alpha: 0.55) : Colors.transparent,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
+              color: isActive ? color : AppColors.textSecondary,
+            ),
           ),
         ],
       ),

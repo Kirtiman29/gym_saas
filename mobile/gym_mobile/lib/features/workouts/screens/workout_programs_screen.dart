@@ -263,14 +263,17 @@ class _WorkoutProgramsScreenState extends State<WorkoutProgramsScreen> {
             tooltip: 'Plate Calculator',
             onPressed: () => PlateCalculatorSheet.show(context, initialWeight: 60.0),
           ),
-          const Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: AurumPill(
-                label: 'Offline Vault Active',
-                icon: LucideIcons.shieldCheck,
-                style: PillStyle.gold,
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 130),
+              child: const FittedBox(
+                fit: BoxFit.scaleDown,
+                child: AurumPill(
+                  label: 'Offline Vault Active',
+                  icon: LucideIcons.shieldCheck,
+                  style: PillStyle.gold,
+                ),
               ),
             ),
           ),
@@ -501,7 +504,13 @@ class _WorkoutProgramsScreenState extends State<WorkoutProgramsScreen> {
                             children: [
                               const Icon(LucideIcons.dumbbell, size: 10, color: AppColors.textSecondary),
                               const SizedBox(width: 4),
-                              Text(ex.name, style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
+                              Flexible(
+                                child: Text(
+                                  ex.name,
+                                  style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
                             ],
                           ),
                         );

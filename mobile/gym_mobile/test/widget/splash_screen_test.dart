@@ -18,7 +18,7 @@ void main() {
   });
 
   group('SplashScreen Widget Tests', () {
-    testWidgets('renders OnyxFit splash screen elements without overflow', (tester) async {
+    testWidgets('renders Ruvanta splash screen elements without overflow', (tester) async {
       tester.view.physicalSize = const Size(360, 780);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -34,7 +34,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('SYSTEM READY'), findsOneWidget);
-      expect(find.text('ONYXFIT'), findsOneWidget);
+      expect(find.text('RUVANTA'), findsOneWidget);
       expect(find.text('STEPS • GPS RUN • STRENGTH'), findsOneWidget);
       expect(find.text('INITIALIZING'), findsOneWidget);
       expect(find.text('Enter Today'), findsOneWidget);

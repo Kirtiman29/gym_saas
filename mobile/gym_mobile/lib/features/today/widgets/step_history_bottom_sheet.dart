@@ -199,20 +199,31 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'WEEKLY MOVEMENT BARS',
-                    style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, letterSpacing: 1.2),
+                  Expanded(
+                    child: Text(
+                      'WEEKLY MOVEMENT BARS',
+                      style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, letterSpacing: 1.2),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                  Row(
-                    children: [
-                      Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle)),
-                      const SizedBox(width: 4),
-                      Text('Goal Met', style: AppTypography.labelSm.copyWith(fontSize: 10, color: AppColors.textSecondary)),
-                      const SizedBox(width: 8),
-                      Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.gold, shape: BoxShape.circle)),
-                      const SizedBox(width: 4),
-                      Text('Today', style: AppTypography.labelSm.copyWith(fontSize: 10, color: AppColors.textSecondary)),
-                    ],
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle)),
+                          const SizedBox(width: 4),
+                          Text('Goal Met', style: AppTypography.labelSm.copyWith(fontSize: 10, color: AppColors.textSecondary)),
+                          const SizedBox(width: 8),
+                          Container(width: 8, height: 8, decoration: const BoxDecoration(color: AppColors.gold, shape: BoxShape.circle)),
+                          const SizedBox(width: 4),
+                          Text('Today', style: AppTypography.labelSm.copyWith(fontSize: 10, color: AppColors.textSecondary)),
+                        ],
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -245,11 +256,24 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('WEEKLY BIOMETRIC TOTALS', style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary)),
-                  AurumPill(
-                    label: '$daysMet/7 DAYS ON-TARGET',
-                    icon: LucideIcons.flame,
-                    style: PillStyle.emerald,
+                  Expanded(
+                    child: Text(
+                      'WEEKLY BIOMETRIC TOTALS',
+                      style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: AurumPill(
+                        label: '$daysMet/7 DAYS ON-TARGET',
+                        icon: LucideIcons.flame,
+                        style: PillStyle.emerald,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -299,25 +323,7 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               ),
               if (bestSteps > 0) ...[
                 const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardHigh,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(LucideIcons.trophy, size: 16, color: AppColors.gold),
-                      const SizedBox(width: 8),
-                      Text('Best Record: ', style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary)),
-                      Text(
-                        '${NumberFormat('#,###').format(bestSteps)} steps',
-                        style: AppTypography.bodySm.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
-                      ),
-                    ],
-                  ),
-                ),
+                _PeakRecordBanner(label: 'Best Record: ', bestSteps: bestSteps),
               ],
             ],
           ),
@@ -355,8 +361,21 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const AurumPill(label: 'LAST 30 DAYS', icon: LucideIcons.calendar, style: PillStyle.gold),
-                  Text('$daysMet / 30 Target Days', style: AppTypography.labelSm.copyWith(color: AppColors.emerald, fontWeight: FontWeight.w700)),
+                  const Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: AurumPill(label: 'LAST 30 DAYS', icon: LucideIcons.calendar, style: PillStyle.gold),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      '$daysMet / 30 Target Days',
+                      style: AppTypography.labelSm.copyWith(color: AppColors.emerald, fontWeight: FontWeight.w700),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -405,25 +424,7 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               ),
               if (bestSteps > 0) ...[
                 const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardHigh,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(LucideIcons.trophy, size: 16, color: AppColors.gold),
-                      const SizedBox(width: 8),
-                      Text('Monthly Peak Day: ', style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary)),
-                      Text(
-                        '${NumberFormat('#,###').format(bestSteps)} steps',
-                        style: AppTypography.bodySm.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
-                      ),
-                    ],
-                  ),
-                ),
+                _PeakRecordBanner(label: 'Monthly Peak Day: ', bestSteps: bestSteps),
               ],
             ],
           ),
@@ -503,13 +504,22 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    const Icon(LucideIcons.calendarDays, size: 20, color: AppColors.gold),
-                    const SizedBox(width: 10),
-                    Text(dateStr, style: AppTypography.bodyMd.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700)),
-                  ],
+                Expanded(
+                  child: Row(
+                    children: [
+                      const Icon(LucideIcons.calendarDays, size: 20, color: AppColors.gold),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          dateStr,
+                          style: AppTypography.bodyMd.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: 8),
                 Text('Change ✎', style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary)),
               ],
             ),
@@ -526,10 +536,23 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const AurumPill(label: 'DATE RECORD', style: PillStyle.gold),
-                  AurumPill(
-                    label: steps >= goal ? '✓ GOAL MET' : '$pct% OF GOAL',
-                    style: steps >= goal ? PillStyle.emerald : PillStyle.neutral,
+                  const Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: AurumPill(label: 'DATE RECORD', style: PillStyle.gold),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: AurumPill(
+                        label: steps >= goal ? '✓ GOAL MET' : '$pct% OF GOAL',
+                        style: steps >= goal ? PillStyle.emerald : PillStyle.neutral,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -614,32 +637,49 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AurumPill(label: label, icon: LucideIcons.calendar, style: PillStyle.gold),
-              AurumPill(
-                label: steps >= goal ? '✓ GOAL MET' : '$pct% OF GOAL',
-                style: steps >= goal ? PillStyle.emerald : PillStyle.neutral,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: AurumPill(label: label, icon: LucideIcons.calendar, style: PillStyle.gold),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: AurumPill(
+                    label: steps >= goal ? '✓ GOAL MET' : '$pct% OF GOAL',
+                    style: steps >= goal ? PillStyle.emerald : PillStyle.neutral,
+                  ),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 14),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                NumberFormat('#,###').format(steps),
-                style: AppTypography.headlineXl.copyWith(
-                  color: steps >= goal ? AppColors.emerald : AppColors.gold,
-                  fontSize: 38,
-                  fontWeight: FontWeight.w700,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  NumberFormat('#,###').format(steps),
+                  style: AppTypography.headlineXl.copyWith(
+                    color: steps >= goal ? AppColors.emerald : AppColors.gold,
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'STEPS',
-                style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, letterSpacing: 1.5),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Text(
+                  'STEPS',
+                  style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, letterSpacing: 1.5),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 14),
 
@@ -647,90 +687,20 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
           Row(
             children: [
               Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardHigh,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.cardBorder, width: 0.8),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: AppColors.emerald.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Icon(LucideIcons.ruler, size: 18, color: AppColors.emerald),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'DISTANCE',
-                              style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, fontSize: 10),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '${km.toStringAsFixed(2)} km',
-                              style: AppTypography.headlineSm.copyWith(
-                                color: AppColors.emerald,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                child: _HighlightMetricBadge(
+                  icon: LucideIcons.ruler,
+                  label: 'DISTANCE',
+                  value: '${km.toStringAsFixed(2)} km',
+                  color: AppColors.emerald,
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardHigh,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.cardBorder, width: 0.8),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: AppColors.gold.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Icon(LucideIcons.flame, size: 18, color: AppColors.gold),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'ENERGY BURN',
-                              style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, fontSize: 10),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              '$kcal kcal',
-                              style: AppTypography.headlineSm.copyWith(
-                                color: AppColors.gold,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                child: _HighlightMetricBadge(
+                  icon: LucideIcons.flame,
+                  label: 'ENERGY BURN',
+                  value: '$kcal kcal',
+                  color: AppColors.gold,
                 ),
               ),
             ],
@@ -764,32 +734,47 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Text(
-                    isToday ? 'Today' : dateStr,
-                    style: AppTypography.bodyMd.copyWith(
-                      color: isToday ? AppColors.gold : AppColors.textPrimary,
-                      fontWeight: isToday ? FontWeight.w700 : FontWeight.w600,
-                    ),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        isToday ? 'Today' : dateStr,
+                        style: AppTypography.bodyMd.copyWith(
+                          color: isToday ? AppColors.gold : AppColors.textPrimary,
+                          fontWeight: isToday ? FontWeight.w700 : FontWeight.w600,
+                        ),
+                      ),
+                      if (isToday) ...[
+                        const SizedBox(width: 6),
+                        const AurumPill(label: 'LIVE', style: PillStyle.gold),
+                      ],
+                    ],
                   ),
-                  if (isToday) ...[
-                    const SizedBox(width: 6),
-                    const AurumPill(label: 'LIVE', style: PillStyle.gold),
-                  ],
-                ],
+                ),
               ),
-              Row(
-                children: [
-                  Text(
-                    NumberFormat('#,###').format(steps),
-                    style: AppTypography.bodyMd.copyWith(
-                      color: steps >= goal ? AppColors.emerald : AppColors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        NumberFormat('#,###').format(steps),
+                        style: AppTypography.bodyMd.copyWith(
+                          color: steps >= goal ? AppColors.emerald : AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(' / ${(goal / 1000).toStringAsFixed(0)}k', style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary)),
+                    ],
                   ),
-                  Text(' / ${(goal / 1000).toStringAsFixed(0)}k', style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary)),
-                ],
+                ),
               ),
             ],
           ),
@@ -809,23 +794,31 @@ class _StepHistoryBottomSheetState extends State<StepHistoryBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(LucideIcons.ruler, size: 12, color: AppColors.emerald),
-                  const SizedBox(width: 4),
-                  Text(
-                    '${km.toStringAsFixed(2)} km',
-                    style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(LucideIcons.ruler, size: 12, color: AppColors.emerald),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${km.toStringAsFixed(2)} km',
+                        style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                      ),
+                      const SizedBox(width: 10),
+                      const Icon(LucideIcons.flame, size: 12, color: AppColors.gold),
+                      const SizedBox(width: 4),
+                      Text(
+                        '$kcal kcal',
+                        style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
-                  const Icon(LucideIcons.flame, size: 12, color: AppColors.gold),
-                  const SizedBox(width: 4),
-                  Text(
-                    '$kcal kcal',
-                    style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11),
-                  ),
-                ],
+                ),
               ),
+              const SizedBox(width: 8),
               Text(
                 steps >= goal ? '✓ Goal Met' : '${(pct * 100).round()}%',
                 style: AppTypography.bodySm.copyWith(
@@ -910,7 +903,8 @@ class _StepBarChart extends StatelessWidget {
             final isSelected = selectedIndex == idx || (selectedIndex == null && isToday);
 
             final barFraction = (steps / ceiling).clamp(0.04, 1.0);
-            final barHeight = (height - 36) * barFraction;
+            final maxBarHeight = math.max(20.0, height - 48);
+            final barHeight = maxBarHeight * barFraction;
 
             final dayLabel = day['day_label'] as String? ?? 'D';
 
@@ -933,12 +927,15 @@ class _StepBarChart extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     // Step count above bar
-                    Text(
-                      steps >= 1000 ? '${(steps / 1000).toStringAsFixed(1)}k' : '$steps',
-                      style: AppTypography.labelSm.copyWith(
-                        fontSize: 9,
-                        color: isSelected ? Colors.white : (isMet ? AppColors.emerald : AppColors.textSecondary),
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        steps >= 1000 ? '${(steps / 1000).toStringAsFixed(1)}k' : '$steps',
+                        style: AppTypography.labelSm.copyWith(
+                          fontSize: 9,
+                          color: isSelected ? Colors.white : (isMet ? AppColors.emerald : AppColors.textSecondary),
+                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1025,6 +1022,111 @@ class _FilterTab extends StatelessWidget {
   }
 }
 
+class _HighlightMetricBadge extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  const _HighlightMetricBadge({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.cardHigh,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.cardBorder, width: 0.8),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 18, color: color),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, fontSize: 10),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    value,
+                    style: AppTypography.headlineSm.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PeakRecordBanner extends StatelessWidget {
+  final String label;
+  final int bestSteps;
+
+  const _PeakRecordBanner({required this.label, required this.bestSteps});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.cardHigh,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: [
+          const Icon(LucideIcons.trophy, size: 16, color: AppColors.gold),
+          const SizedBox(width: 8),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(label, style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary)),
+                  Text(
+                    '${NumberFormat('#,###').format(bestSteps)} steps',
+                    style: AppTypography.bodySm.copyWith(color: AppColors.gold, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MetricTile extends StatelessWidget {
   final String label;
   final String value;
@@ -1050,19 +1152,27 @@ class _MetricTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, fontSize: 10)),
+          Text(
+            label,
+            style: AppTypography.labelSm.copyWith(color: AppColors.textSecondary, fontSize: 10),
+            overflow: TextOverflow.ellipsis,
+          ),
           const SizedBox(height: 4),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                value,
-                style: AppTypography.headlineMd.copyWith(color: color, fontWeight: FontWeight.w700, fontSize: 18),
-              ),
-              const SizedBox(width: 4),
-              Text(unit, style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 10)),
-            ],
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  value,
+                  style: AppTypography.headlineMd.copyWith(color: color, fontWeight: FontWeight.w700, fontSize: 18),
+                ),
+                const SizedBox(width: 4),
+                Text(unit, style: AppTypography.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 10)),
+              ],
+            ),
           ),
         ],
       ),

@@ -53,15 +53,21 @@ class HiveService {
     _isInitialized = false;
   }
 
+  /// Helper to format a date as ISO date key (e.g. '2026-11-04')
+  static String dateKeyFor(DateTime date) => DateFormat('yyyy-MM-dd').format(date);
+
   /// Helper to get current day's ISO date string (e.g. '2026-11-04')
-  static String get todayKey => DateFormat('yyyy-MM-dd').format(DateTime.now());
+  static String get todayKey => dateKeyFor(DateTime.now());
 
   // ------------------ DAILY METRICS (STEPS & WATER) ------------------
 
   /// Returns today's aggregated metrics or initializes a clean default record
-  static Map<String, dynamic> getTodayMetrics() {
+  static Map<String, dynamic> getTodayMetrics() => getOrCreateMetricsForDateKey(todayKey);
+
+  /// Returns aggregated metrics for [dateKey] or initializes a clean default record
+  static Map<String, dynamic> getOrCreateMetricsForDateKey(String dateKey) {
     final box = Hive.box<Map>(boxDailyMetrics);
-    final existing = box.get(todayKey);
+    final existing = box.get(dateKey);
 
     if (existing != null) {
       return Map<String, dynamic>.from(existing);
@@ -69,7 +75,7 @@ class HiveService {
 
     // Default clean rollup record
     final defaultMetrics = <String, dynamic>{
-      'date': todayKey,
+      'date': dateKey,
       'steps': 0,
       'distance_km': 0.0,
       'calories_kcal': 0,
@@ -81,38 +87,52 @@ class HiveService {
       'last_water_reminder_millis': 0,
     };
 
-    box.put(todayKey, defaultMetrics);
+    box.put(dateKey, defaultMetrics);
     return defaultMetrics;
   }
 
   /// Returns the hardware boot steps baseline stored in Hive for today (-1 if not yet set)
-  static int getTodayBaselineBootSteps() {
-    final metrics = getTodayMetrics();
+  static int getTodayBaselineBootSteps() => getBaselineBootStepsForDate(todayKey);
+
+  /// Returns the hardware boot steps baseline stored in Hive for [dateKey] (-1 if unset)
+  static int getBaselineBootStepsForDate(String dateKey) {
+    final metrics = getOrCreateMetricsForDateKey(dateKey);
     return (metrics['baseline_boot_steps'] as num?)?.toInt() ?? -1;
   }
 
   /// Persists the day's hardware boot steps baseline in Hive
-  static Future<void> setTodayBaselineBootSteps(int baseline) async {
+  static Future<void> setTodayBaselineBootSteps(int baseline) =>
+      setBaselineBootStepsForDate(todayKey, baseline);
+
+  /// Persists [baseline] for [dateKey] in Hive
+  static Future<void> setBaselineBootStepsForDate(String dateKey, int baseline) async {
     final box = Hive.box<Map>(boxDailyMetrics);
-    final current = getTodayMetrics();
+    final current = getOrCreateMetricsForDateKey(dateKey);
     current['baseline_boot_steps'] = baseline;
-    await box.put(todayKey, current);
+    await box.put(dateKey, current);
   }
 
   /// Increments baseline to absorb and discard rejected noise / false hand shakes
-  static Future<void> incrementTodayBaseline(int rejectedSteps) async {
+  static Future<void> incrementTodayBaseline(int rejectedSteps) =>
+      incrementBaselineForDate(todayKey, rejectedSteps);
+
+  /// Increments [dateKey]'s baseline to absorb rejected noise
+  static Future<void> incrementBaselineForDate(String dateKey, int rejectedSteps) async {
     final box = Hive.box<Map>(boxDailyMetrics);
-    final current = getTodayMetrics();
+    final current = getOrCreateMetricsForDateKey(dateKey);
     final currentBaseline = (current['baseline_boot_steps'] as num?)?.toInt() ?? 0;
     current['baseline_boot_steps'] = currentBaseline + rejectedSteps;
-    await box.put(todayKey, current);
+    await box.put(dateKey, current);
   }
 
   /// Updates live step count and calculates estimated distance and calories
   /// Rule: Stores 1 aggregated record per day, avoiding raw sensor pulse bloat
-  static Future<void> updateTodaySteps(int steps) async {
+  static Future<void> updateTodaySteps(int steps) => updateStepsForDate(todayKey, steps);
+
+  /// Updates step count, distance, and calories for [dateKey]
+  static Future<void> updateStepsForDate(String dateKey, int steps) async {
     final box = Hive.box<Map>(boxDailyMetrics);
-    final current = getTodayMetrics();
+    final current = getOrCreateMetricsForDateKey(dateKey);
 
     // Approximate biomechanics formulas:
     // Average step length = ~0.76m (0.00075 km per step)
@@ -124,7 +144,49 @@ class HiveService {
     current['distance_km'] = distanceKm;
     current['calories_kcal'] = calories;
 
-    await box.put(todayKey, current);
+    await box.put(dateKey, current);
+  }
+
+  // ------------------ CROSS-DAY PEDOMETER STATE ------------------
+
+  static const String _pedometerStateKey = 'pedometer_state';
+
+  /// Returns persistent cross-day pedometer state (`last_boot_steps`, `last_boot_date`)
+  static Map<String, dynamic> getPedometerState() {
+    final box = Hive.box<Map>(boxUserProfile);
+    final raw = box.get(_pedometerStateKey);
+    if (raw != null) {
+      return Map<String, dynamic>.from(raw);
+    }
+    return <String, dynamic>{
+      'last_boot_steps': -1,
+      'last_boot_date': '',
+      'battery_opt_prompted': false,
+    };
+  }
+
+  /// Persists the last observed hardware boot step count and date across days/restarts
+  static Future<void> savePedometerState({
+    required int lastBootSteps,
+    required String lastBootDate,
+    bool? batteryOptPrompted,
+  }) async {
+    final box = Hive.box<Map>(boxUserProfile);
+    final state = getPedometerState();
+    state['last_boot_steps'] = lastBootSteps;
+    state['last_boot_date'] = lastBootDate;
+    if (batteryOptPrompted != null) {
+      state['battery_opt_prompted'] = batteryOptPrompted;
+    }
+    await box.put(_pedometerStateKey, state);
+  }
+
+  /// Marks whether the battery optimization exemption prompt has already been shown
+  static Future<void> setBatteryOptPrompted(bool prompted) async {
+    final box = Hive.box<Map>(boxUserProfile);
+    final state = getPedometerState();
+    state['battery_opt_prompted'] = prompted;
+    await box.put(_pedometerStateKey, state);
   }
 
   /// Calculates dynamic active minutes for today from:
@@ -513,7 +575,6 @@ class HiveService {
       'linked_gym_code': null,
     };
 
-    box.put('profile', defaultProfile);
     return defaultProfile;
   }
 
@@ -521,6 +582,50 @@ class HiveService {
   static Future<void> saveUserProfile(Map<String, dynamic> profile) async {
     final box = Hive.box<Map>(boxUserProfile);
     await box.put('profile', profile);
+  }
+
+  /// Returns the user's connected music app (`package_name`, `app_name`), or null
+  static Map<String, String>? getPreferredMusicApp() {
+    final profile = getUserProfile();
+    final pkg = profile['preferred_music_package'] as String?;
+    final name = profile['preferred_music_app_name'] as String?;
+    if (pkg == null || pkg.isEmpty) return null;
+    return {
+      'package_name': pkg,
+      'app_name': (name != null && name.isNotEmpty) ? name : pkg,
+    };
+  }
+
+  /// Saves the user's preferred music app for Run mode
+  static Future<void> setPreferredMusicApp({
+    required String packageName,
+    required String appName,
+  }) async {
+    final profile = getUserProfile();
+    profile['preferred_music_package'] = packageName;
+    profile['preferred_music_app_name'] = appName;
+    await saveUserProfile(profile);
+  }
+
+  /// Clears the connected music app preference
+  static Future<void> clearPreferredMusicApp() async {
+    final profile = getUserProfile();
+    profile.remove('preferred_music_package');
+    profile.remove('preferred_music_app_name');
+    await saveUserProfile(profile);
+  }
+
+  /// Whether connected music should auto-play when starting a run (default true)
+  static bool isAutoPlayMusicOnRun() {
+    final profile = getUserProfile();
+    return (profile['auto_play_music_on_run'] as bool?) ?? true;
+  }
+
+  /// Updates the auto-play music on run start preference
+  static Future<void> setAutoPlayMusicOnRun(bool enabled) async {
+    final profile = getUserProfile();
+    profile['auto_play_music_on_run'] = enabled;
+    await saveUserProfile(profile);
   }
 
   // ------------------ WORKOUT SESSIONS & HISTORY ------------------
@@ -684,6 +789,28 @@ class HiveService {
   }
 
   // ------------------ RUNNING SESSIONS & HISTORY ------------------
+
+  static const String _activeRunSnapshotKey = 'active_run_snapshot';
+
+  /// Returns the currently active/paused run session snapshot across background restarts, or null
+  static Map<String, dynamic>? getActiveRunSnapshot() {
+    final box = Hive.box<Map>(boxUserProfile);
+    final raw = box.get(_activeRunSnapshotKey);
+    if (raw == null) return null;
+    return Map<String, dynamic>.from(raw);
+  }
+
+  /// Persists the live run session state to Hive so background/lock-screen restarts never lose progress
+  static Future<void> saveActiveRunSnapshot(Map<String, dynamic> snapshot) async {
+    final box = Hive.box<Map>(boxUserProfile);
+    await box.put(_activeRunSnapshotKey, snapshot);
+  }
+
+  /// Clears the active run snapshot after the run is finished or discarded
+  static Future<void> clearActiveRunSnapshot() async {
+    final box = Hive.box<Map>(boxUserProfile);
+    await box.delete(_activeRunSnapshotKey);
+  }
 
   /// Saves a completed run/walk session into local Hive history
   static Future<void> saveRunSession(Map<String, dynamic> runJson) async {

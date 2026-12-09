@@ -22,10 +22,14 @@ class TodayScreen extends StatefulWidget {
   State<TodayScreen> createState() => _TodayScreenState();
 }
 
-class _TodayScreenState extends State<TodayScreen> {
+class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
+  String _lastBuiltDate = '';
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _lastBuiltDate = HiveService.todayKey;
     // Rule 2: Event-driven hardware sensor listener initialization after first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -35,13 +39,31 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      PedometerService.onAppPaused();
+    } else if (state == AppLifecycleState.resumed) {
+      _handleAppResumed();
+    }
+  }
+
+  Future<void> _handleAppResumed() async {
+    await PedometerService.onAppResumed();
+    if (mounted && _lastBuiltDate != HiveService.todayKey) {
+      setState(() {});
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     // Keep PedometerService active 24/7 across tabs and background sessions
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    _lastBuiltDate = HiveService.todayKey;
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: SafeArea(
@@ -68,7 +90,7 @@ class _TodayScreenState extends State<TodayScreen> {
               children: [
                 // Top Header Row (Responsive & Overflow-Safe on all phone sizes)
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     // Brand Logo (Scales down gracefully on ultra-compact viewports)
@@ -80,7 +102,7 @@ class _TodayScreenState extends State<TodayScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'ONYXFIT',
+                              'RUVANTA',
                               style: AppTypography.headlineMd.copyWith(
                                 letterSpacing: 1.5,
                                 fontWeight: FontWeight.w700,
@@ -98,32 +120,6 @@ class _TodayScreenState extends State<TodayScreen> {
                           ],
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-
-                    // Actions: Notifications & Profile
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                          visualDensity: VisualDensity.compact,
-                          icon: const Icon(LucideIcons.bell, size: 18, color: AppColors.textSecondary),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          width: 30,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.gold, width: 1.5),
-                            color: AppColors.cardHigh,
-                          ),
-                          child: const Icon(LucideIcons.user, size: 15, color: AppColors.gold),
-                        ),
-                      ],
                     ),
                   ],
                 ),

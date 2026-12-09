@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gym_mobile/core/database/hive_service.dart';
 import 'package:gym_mobile/core/theme/app_theme.dart';
 import 'package:gym_mobile/features/today/screens/today_screen.dart';
+import 'package:gym_mobile/features/today/widgets/step_history_bottom_sheet.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -34,9 +36,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Top branding & Greeting
-      expect(find.text('ONYXFIT'), findsOneWidget);
+      // Top branding & Greeting (without notification bell or profile avatar in header)
+      expect(find.text('RUVANTA'), findsOneWidget);
       expect(find.text('TODAY'), findsOneWidget);
+      final headerRow = find.ancestor(of: find.text('RUVANTA'), matching: find.byType(Row)).last;
+      expect(find.descendant(of: headerRow, matching: find.byIcon(LucideIcons.bell)), findsNothing);
+      expect(find.byIcon(LucideIcons.user), findsNothing);
       expect(find.text('Good Morning, Alex'), findsOneWidget);
       expect(find.text('Ready for your daily peak?'), findsOneWidget);
 
@@ -124,8 +129,39 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('ONYXFIT'), findsOneWidget);
+      expect(find.text('RUVANTA'), findsOneWidget);
       expect(find.text('TODAY'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('StepHistoryBottomSheet renders Week and Month views on narrow 360px/320px without overflow', (tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: const Scaffold(body: StepHistoryBottomSheet()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Step Analytics & History'), findsOneWidget);
+      expect(find.text('WEEKLY BIOMETRIC TOTALS'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Verify narrower 320px width also renders Week & Month tabs cleanly
+      tester.view.physicalSize = const Size(320, 640);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(find.text('Last Month'));
+      await tester.pumpAndSettle();
+      expect(find.text('LAST 30 DAYS'), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(const SizedBox());
     });

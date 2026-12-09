@@ -17,16 +17,16 @@ void main() {
   );
 
   // Render SplashScreen immediately on frame 1; Hive & sensors initialize inside Splash/Today
-  runApp(const OnyxFitApp());
+  runApp(const RuvantaApp());
 }
 
-class OnyxFitApp extends StatelessWidget {
-  const OnyxFitApp({super.key});
+class RuvantaApp extends StatelessWidget {
+  const RuvantaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'OnyxFit',
+      title: 'Ruvanta',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
       home: const SplashScreen(),

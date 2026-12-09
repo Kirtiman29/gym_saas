@@ -40,6 +40,7 @@ class StepCadenceFilter {
   });
 
   bool get isGaitConfirmed => _isGaitConfirmed;
+  bool get isSeeded => _lastRawBootSteps != -1;
   int get pendingBuffer => _pendingBuffer;
   int get totalDiscardedNoise => _totalDiscardedNoise;
 

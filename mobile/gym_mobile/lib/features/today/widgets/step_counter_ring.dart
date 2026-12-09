@@ -101,62 +101,68 @@ class StepCounterRing extends StatelessWidget {
                   ),
                 ),
 
-                // Center Telemetry Readout
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
+                // Center Telemetry Readout (scales cleanly inside ring even with large OS font)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 26),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(LucideIcons.footprints, size: 13, color: AppColors.gold),
-                        const SizedBox(width: 4),
-                        Text(
-                          'DAILY STEPS',
-                          style: AppTypography.labelSm.copyWith(
-                            color: AppColors.textSecondary,
-                            letterSpacing: 1.6,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(LucideIcons.footprints, size: 13, color: AppColors.gold),
+                            const SizedBox(width: 4),
+                            Text(
+                              'DAILY STEPS',
+                              style: AppTypography.labelSm.copyWith(
+                                color: AppColors.textSecondary,
+                                letterSpacing: 1.6,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      steps.toString(),
-                      style: AppTypography.headlineXl.copyWith(
-                        fontSize: 36,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -1.0,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
+                        const SizedBox(height: 2),
                         Text(
-                          'of ${goalSteps ~/ 1000}k steps',
-                          style: AppTypography.labelMd.copyWith(color: AppColors.textSecondary),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          width: 4,
-                          height: 4,
-                          decoration: const BoxDecoration(
-                            color: AppColors.gold,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '$percentInt%',
-                          style: AppTypography.labelMd.copyWith(
-                            color: AppColors.gold,
+                          steps.toString(),
+                          style: AppTypography.headlineXl.copyWith(
+                            fontSize: 36,
                             fontWeight: FontWeight.w700,
+                            letterSpacing: -1.0,
+                            color: AppColors.textPrimary,
                           ),
+                        ),
+                        const SizedBox(height: 2),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'of ${goalSteps ~/ 1000}k steps',
+                              style: AppTypography.labelMd.copyWith(color: AppColors.textSecondary),
+                            ),
+                            const SizedBox(width: 6),
+                            Container(
+                              width: 4,
+                              height: 4,
+                              decoration: const BoxDecoration(
+                                color: AppColors.gold,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '$percentInt%',
+                              style: AppTypography.labelMd.copyWith(
+                                color: AppColors.gold,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),

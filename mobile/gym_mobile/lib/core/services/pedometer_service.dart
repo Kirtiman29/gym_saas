@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 import '../database/hive_service.dart';
 import 'background_step_service.dart';
 import 'step_cadence_filter.dart';
+import 'step_day_resolver.dart';
 
 /// Hardware Sensor Event-Driven Step Tracking Service
 /// Adheres strictly to ARCHITECTURE_RULES_100K.md:
@@ -18,9 +19,12 @@ class PedometerService {
 
   static StreamSubscription<StepCount>? _stepCountSubscription;
   static String _lastRecordedDate = '';
+  static String _activeDate = '';
   static bool _isSensorAvailable = true;
   static StepCadenceFilter? _cadenceFilter;
   static Timer? _hydrationReminderTimer;
+  static Future<void> _eventChain = Future<void>.value();
+  static bool _taskCallbackRegistered = false;
 
   /// Reactive status of the device step sensor for UI banners & diagnostics:
   /// 'initializing' | 'active' | 'sensor_unavailable' | 'permission_denied' | 'error'
@@ -42,21 +46,24 @@ class PedometerService {
 
   /// Callback when noise / false hand shakes are filtered out
   static void _onStepsDiscarded(int discardedSteps) {
+    final targetDate = _activeDate.isNotEmpty ? _activeDate : HiveService.todayKey;
     debugPrint('[PedometerService] Filter discarded $discardedSteps false hand/gesture steps');
-    HiveService.incrementTodayBaseline(discardedSteps);
+    HiveService.incrementBaselineForDate(targetDate, discardedSteps);
   }
 
   /// Callback when gait is verified and steps are confirmed
   static void _onStepsConfirmed(int confirmedCount) {
-    final currentMetrics = HiveService.getTodayMetrics();
+    final targetDate = _activeDate.isNotEmpty ? _activeDate : HiveService.todayKey;
+    final currentMetrics = HiveService.getOrCreateMetricsForDateKey(targetDate);
     final savedSteps = (currentMetrics['steps'] as num?)?.toInt() ?? 0;
     final newCalculatedSteps = savedSteps + confirmedCount;
-    _commitSteps(newCalculatedSteps);
+    _commitStepsForDate(targetDate, newCalculatedSteps);
   }
 
   /// Requests runtime permissions on Android 10+ / iOS and starts listening
   static Future<bool> initialize() async {
     _lastRecordedDate = HiveService.todayKey;
+    _activeDate = _lastRecordedDate;
 
     // Skip hardware sensor in automated test environment to avoid headless test timeout
     if (Platform.environment.containsKey('FLUTTER_TEST')) {
@@ -66,14 +73,22 @@ class PedometerService {
     }
 
     if (_stepCountSubscription != null) {
+      await syncFromBackground();
       return true; // Already actively listening
     }
 
     try {
-      // 1. Initialize Foreground Task configuration
+      // 1. Initialize Foreground Task configuration & IPC callback
       BackgroundStepService.initialize();
+      _registerTaskDataCallback();
 
-      // 2. Request Notification Permission (Android 13+ runtime dialog)
+      // 2. Reconcile any steps/midnight rollover captured by background StepTaskHandler while UI was closed
+      await syncFromBackground();
+
+      // 2b. Auto-heal any corrupted raw boot-counter leak (e.g. > 80k steps from baseline 0)
+      await healCorruptedTodaySteps();
+
+      // 3. Request Notification Permission (Android 13+ runtime dialog)
       try {
         final notifStatus = await Permission.notification.status;
         if (!notifStatus.isGranted) {
@@ -83,7 +98,7 @@ class PedometerService {
         debugPrint('[PedometerService] Notification permission check error: $e');
       }
 
-      // 3. Request Physical Activity Recognition (Android 10+ hardware step sensor)
+      // 4. Request Physical Activity Recognition (Android 10+ hardware step sensor)
       try {
         final actStatus = await Permission.activityRecognition.status;
         if (!actStatus.isGranted) {
@@ -99,10 +114,20 @@ class PedometerService {
         debugPrint('[PedometerService] Activity permission check error: $e');
       }
 
-      // 4. Request Battery Optimization Exemption & Foreground Task sync
-      await BackgroundStepService.requestPermissions();
+      // 5. Request Notification & Battery Optimization Exemption (prompt once if not yet granted)
+      final pedState = HiveService.getPedometerState();
+      final alreadyPromptedBattery = (pedState['battery_opt_prompted'] as bool?) ?? false;
+      final prompted = await BackgroundStepService.requestPermissions(
+        requestBatteryOptimization: !alreadyPromptedBattery,
+      );
+      if (prompted) {
+        await HiveService.setBatteryOptPrompted(true);
+      }
 
-      // 4. Start foreground service with initial today metrics (fail-safe)
+      // 6. Push latest Hive state to shared prefs before starting/updating foreground service
+      await _pushStateToBackground();
+
+      // 7. Start foreground service with initial today metrics (fail-safe)
       try {
         final todayMetrics = HiveService.getTodayMetrics();
         final initialSteps = (todayMetrics['steps'] as num?)?.toInt() ?? 0;
@@ -117,15 +142,15 @@ class PedometerService {
         debugPrint('[PedometerService] Background service start error (non-fatal): $e');
       }
 
-      // 5. Connect passive hardware step stream
-      _stepCountSubscription?.cancel();
+      // 8. Connect passive hardware step stream
+      await _stepCountSubscription?.cancel();
       _stepCountSubscription = Pedometer.stepCountStream.listen(
         _onStepCount,
         onError: _onStepCountError,
         cancelOnError: false,
       );
 
-      // 6. Start smart hydration reminder loop
+      // 9. Start smart hydration reminder loop
       _startHydrationReminderLoop();
 
       _isSensorAvailable = true;
@@ -139,58 +164,248 @@ class PedometerService {
     }
   }
 
-  /// Processes hardware step counter events through Anti-Shake Cadence Filter
-  /// Note: The hardware sensor returns cumulative steps since device boot.
-  static void _onStepCount(StepCount event) {
-    final today = HiveService.todayKey;
-    final currentMetrics = HiveService.getTodayMetrics();
-    final savedSteps = (currentMetrics['steps'] as num?)?.toInt() ?? 0;
-    int baseline = HiveService.getTodayBaselineBootSteps();
+  static void _registerTaskDataCallback() {
+    if (_taskCallbackRegistered || Platform.environment.containsKey('FLUTTER_TEST')) return;
+    BackgroundStepService.addTaskDataCallback(_onTaskData);
+    _taskCallbackRegistered = true;
+  }
 
-    // Reset baseline if a new day has rolled over
+  static void _onTaskData(Object data) {
+    if (data is Map) {
+      final type = data['type'];
+      if (type == 'midnight_rollover' || type == 'step_update') {
+        syncFromBackground();
+      }
+    }
+  }
+
+  /// Syncs foreground state into SharedPreferences before the app moves to background
+  static Future<void> onAppPaused() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
+    await _pushStateToBackground();
+  }
+
+  /// Reconciles background-tracked steps and midnight rollovers when app resumes
+  static Future<void> onAppResumed() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
+    await syncFromBackground();
+    // Reset cadence filter so the next foreground sensor event cleanly catches up & seeds
+    _cadenceFilter?.reset();
+    _lastRecordedDate = HiveService.todayKey;
+    _activeDate = _lastRecordedDate;
+  }
+
+  /// Reconciles steps and yesterday's rollover recorded by [StepTaskHandler] into Hive
+  static Future<void> syncFromBackground() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
+    try {
+      final bg = await BackgroundStepService.readSyncedState();
+      final bgPrevDate = bg['prev_date'] as String? ?? '';
+      final bgPrevSteps = bg['prev_steps'] as int? ?? 0;
+      final bgDayDate = bg['day_date'] as String? ?? '';
+      final bgDayBaseline = bg['day_baseline'] as int? ?? -1;
+      final bgDaySteps = bg['day_steps'] as int? ?? 0;
+      final bgLastBootSteps = bg['last_boot_steps'] as int? ?? -1;
+      final bgLastBootDate = bg['last_boot_date'] as String? ?? '';
+
+      if (bgPrevDate.isNotEmpty && bgPrevSteps > 0) {
+        final prevMetrics = HiveService.getOrCreateMetricsForDateKey(bgPrevDate);
+        final hivePrevSteps = (prevMetrics['steps'] as num?)?.toInt() ?? 0;
+        if (bgPrevSteps > hivePrevSteps &&
+            !StepDayResolver.isSuspiciousSpike(
+              calculatedSteps: bgPrevSteps,
+              currentSavedSteps: hivePrevSteps,
+            )) {
+          await HiveService.updateStepsForDate(bgPrevDate, bgPrevSteps);
+        }
+      }
+
+      if (bgDayDate.isNotEmpty) {
+        final dayMetrics = HiveService.getOrCreateMetricsForDateKey(bgDayDate);
+        final hiveBaseline = (dayMetrics['baseline_boot_steps'] as num?)?.toInt() ?? -1;
+        final hiveSteps = (dayMetrics['steps'] as num?)?.toInt() ?? 0;
+
+        if (hiveBaseline == -1 && bgDayBaseline > 0) {
+          await HiveService.setBaselineBootStepsForDate(bgDayDate, bgDayBaseline);
+        }
+        if (bgDaySteps > hiveSteps &&
+            !StepDayResolver.isSuspiciousSpike(
+              calculatedSteps: bgDaySteps,
+              currentSavedSteps: hiveSteps,
+            )) {
+          await _commitStepsForDate(bgDayDate, bgDaySteps, syncBackToPrefs: false);
+        }
+      }
+
+      if (bgLastBootSteps != -1 && bgLastBootDate.isNotEmpty) {
+        final hiveState = HiveService.getPedometerState();
+        final hiveLastDate = hiveState['last_boot_date'] as String? ?? '';
+        final hiveLastSteps = (hiveState['last_boot_steps'] as num?)?.toInt() ?? -1;
+
+        final isNewerDate = hiveLastDate.isEmpty || bgLastBootDate.compareTo(hiveLastDate) > 0;
+        final isSameDateHigher = bgLastBootDate == hiveLastDate && bgLastBootSteps > hiveLastSteps;
+        if (isNewerDate || isSameDateHigher) {
+          await HiveService.savePedometerState(
+            lastBootSteps: bgLastBootSteps,
+            lastBootDate: bgLastBootDate,
+          );
+        }
+      }
+
+      // Ensure today's record exists so UI listeners refresh after midnight rollover
+      HiveService.getTodayMetrics();
+    } catch (e) {
+      debugPrint('[PedometerService] Background sync error: $e');
+    }
+  }
+
+  static Future<void> _pushStateToBackground() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
+    final today = HiveService.todayKey;
+    final todayMetrics = HiveService.getOrCreateMetricsForDateKey(today);
+    final pedState = HiveService.getPedometerState();
+    await BackgroundStepService.syncStateToPrefs(
+      lastBootSteps: (pedState['last_boot_steps'] as num?)?.toInt() ?? -1,
+      lastBootDate: pedState['last_boot_date'] as String? ?? '',
+      dayDate: today,
+      dayBaseline: (todayMetrics['baseline_boot_steps'] as num?)?.toInt() ?? -1,
+      daySteps: (todayMetrics['steps'] as num?)?.toInt() ?? 0,
+      stepGoal: HiveService.getStepGoal(),
+    );
+  }
+
+  static void _onStepCount(StepCount event) {
+    _eventChain = _eventChain
+        .then((_) => processStepCount(event.steps, timestamp: event.timeStamp))
+        .catchError((Object e) {
+      debugPrint('[PedometerService] Step processing error: $e');
+    });
+  }
+
+  /// Repairs corrupted daily step records caused by a raw boot-counter leak
+  /// (e.g., `steps > 80,000` with `baseline_boot_steps <= 0` or matching `last_boot_steps`).
+  @visibleForTesting
+  static Future<bool> healCorruptedTodaySteps([DateTime? now]) async {
+    final today = HiveService.dateKeyFor(now ?? DateTime.now());
+    final metrics = HiveService.getOrCreateMetricsForDateKey(today);
+    final steps = (metrics['steps'] as num?)?.toInt() ?? 0;
+    final baseline = (metrics['baseline_boot_steps'] as num?)?.toInt() ?? -1;
+    final pedState = HiveService.getPedometerState();
+    final lastBoot = (pedState['last_boot_steps'] as num?)?.toInt() ?? -1;
+
+    final matchesRawBoot = lastBoot > 0 && (steps - lastBoot).abs() < 5000;
+    if (steps > 80000 && (baseline <= 0 || matchesRawBoot)) {
+      await HiveService.updateStepsForDate(today, 0);
+      await HiveService.setBaselineBootStepsForDate(today, lastBoot > 0 ? lastBoot : -1);
+      if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+        await _pushStateToBackground();
+      }
+      return true;
+    }
+    return false;
+  }
+
+  /// Processes a raw cumulative boot step reading through midnight-safe baseline
+  /// resolution and the Anti-Shake Cadence Filter.
+  @visibleForTesting
+  static Future<void> processStepCount(
+    int rawBootSteps, {
+    DateTime? timestamp,
+    DateTime? now,
+  }) async {
+    // Ignore bogus 0-step HAL startup readings so baseline is never anchored to 0
+    if (rawBootSteps <= 0) return;
+
+    final currentNow = now ?? DateTime.now();
+    final today = HiveService.dateKeyFor(currentNow);
+    _activeDate = today;
+
+    // Reset cadence filter state if calendar day rolled over
     if (_lastRecordedDate != today) {
       _lastRecordedDate = today;
-      baseline = event.steps;
-      HiveService.setTodayBaselineBootSteps(baseline);
       _cadenceFilter?.reset();
     }
 
-    // Initialize baseline on first event of the day
-    if (baseline == -1) {
-      baseline = event.steps - savedSteps;
-      if (baseline < 0) baseline = event.steps;
-      HiveService.setTodayBaselineBootSteps(baseline);
-    }
+    final pedometerState = HiveService.getPedometerState();
+    final lastBootSteps = (pedometerState['last_boot_steps'] as num?)?.toInt() ?? -1;
+    final lastBootDate = pedometerState['last_boot_date'] as String? ?? '';
 
-    // Detect device reboot (event steps dropped below baseline)
-    if (event.steps < baseline) {
-      baseline = event.steps;
-      HiveService.setTodayBaselineBootSteps(baseline);
+    final currentMetrics = HiveService.getOrCreateMetricsForDateKey(today);
+    final savedSteps = (currentMetrics['steps'] as num?)?.toInt() ?? 0;
+    final existingBaseline = (currentMetrics['baseline_boot_steps'] as num?)?.toInt() ?? -1;
+
+    final isReboot = (lastBootSteps > 0 && rawBootSteps < lastBootSteps) ||
+        (existingBaseline > 0 && rawBootSteps < existingBaseline);
+    if (isReboot) {
       _cadenceFilter?.reset();
     }
 
-    // Catch-up sync: If steps were accumulated while app was in background or closed
-    final hardwareRecordedSteps = event.steps - baseline;
-    if (hardwareRecordedSteps > savedSteps) {
-      final catchUpDelta = hardwareRecordedSteps - savedSteps;
-      if (catchUpDelta > 0 && catchUpDelta < 100000) {
-        _commitSteps(hardwareRecordedSteps);
-      }
+    var resolvedBaseline = StepDayResolver.resolveBaseline(
+      rawBootSteps: rawBootSteps,
+      today: today,
+      currentDayBaseline: existingBaseline,
+      currentDaySavedSteps: savedSteps,
+      lastBootSteps: lastBootSteps,
+      lastBootDate: lastBootDate,
+    );
+
+    var hardwareRecordedSteps = StepDayResolver.calculateDaySteps(
+      rawBootSteps: rawBootSteps,
+      baseline: resolvedBaseline,
+    );
+
+    // If single jump exceeds maxSingleSyncDeltaSteps, treat as leaked boot baseline and re-anchor
+    if (StepDayResolver.isSuspiciousSpike(
+      calculatedSteps: hardwareRecordedSteps,
+      currentSavedSteps: savedSteps,
+    )) {
+      resolvedBaseline = (rawBootSteps - savedSteps).clamp(0, rawBootSteps);
+      hardwareRecordedSteps = savedSteps;
+      _cadenceFilter?.reset();
+    }
+
+    if (resolvedBaseline != existingBaseline) {
+      await HiveService.setBaselineBootStepsForDate(today, resolvedBaseline);
+    }
+
+    // Perform catch-up sync only on unseeded filter (initial event after app open/midnight/resume)
+    // to prevent double-counting alongside live cadenceFilter confirmations.
+    final wasFilterSeeded = cadenceFilter.isSeeded;
+    if (!wasFilterSeeded && hardwareRecordedSteps > savedSteps) {
+      await _commitStepsForDate(today, hardwareRecordedSteps, syncBackToPrefs: false);
     }
 
     // Mark sensor as active and receiving events
-    if (sensorStatus.value != 'active') {
+    if (sensorStatus.value != 'active' && !Platform.environment.containsKey('FLUTTER_TEST')) {
       sensorStatus.value = 'active';
       _isSensorAvailable = true;
     }
 
+    // Persist last observed boot step reading across days & restarts
+    await HiveService.savePedometerState(
+      lastBootSteps: rawBootSteps,
+      lastBootDate: today,
+    );
+
     // Pass through Anti-Shake Cadence Filter to reject brief hand movements and violent shaking
-    cadenceFilter.processHardwareStepEvent(event.steps, event.timeStamp);
+    cadenceFilter.processHardwareStepEvent(rawBootSteps, timestamp ?? currentNow);
+
+    if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+      await _pushStateToBackground();
+    }
   }
 
   /// Commits confirmed steps to Hive and updates active notifications
-  static void _commitSteps(int calculatedSteps) {
-    HiveService.updateTodaySteps(calculatedSteps);
+  static Future<void> _commitStepsForDate(
+    String dateKey,
+    int calculatedSteps, {
+    bool syncBackToPrefs = true,
+  }) async {
+    await HiveService.updateStepsForDate(dateKey, calculatedSteps);
+
+    if (dateKey != HiveService.todayKey) {
+      return;
+    }
 
     final distanceKm = double.parse((calculatedSteps * 0.00075).toStringAsFixed(2));
     final calories = (calculatedSteps * 0.043).round();
@@ -199,11 +414,11 @@ class PedometerService {
 
     // Milestone 1: Celebratory notification on goal completion
     if (isGoalMet && !HiveService.isGoalNotifiedToday()) {
-      HiveService.setGoalNotifiedToday(true);
-      BackgroundStepService.notifyGoalReached(goal);
+      await HiveService.setGoalNotifiedToday(true);
+      await BackgroundStepService.notifyGoalReached(goal);
     } else if (isGoalMet) {
       // Keep celebratory victory badge active in notification drawer
-      BackgroundStepService.updateNotification(
+      await BackgroundStepService.updateNotification(
         steps: calculatedSteps,
         km: distanceKm,
         kcal: calories,
@@ -218,15 +433,15 @@ class PedometerService {
       const threeHours = 3 * 60 * 60 * 1000;
 
       if (now.hour >= 9 && now.hour <= 21 && (nowMillis - lastReminder > threeHours)) {
-        HiveService.setLastReminderMillis(nowMillis);
+        await HiveService.setLastReminderMillis(nowMillis);
         final remaining = goal - calculatedSteps;
-        BackgroundStepService.notifyStepReminder(
+        await BackgroundStepService.notifyStepReminder(
           remainingSteps: remaining,
           goal: goal,
           currentSteps: calculatedSteps,
         );
       } else {
-        BackgroundStepService.updateNotification(
+        await BackgroundStepService.updateNotification(
           steps: calculatedSteps,
           km: distanceKm,
           kcal: calories,
@@ -234,6 +449,10 @@ class PedometerService {
           goal: goal,
         );
       }
+    }
+
+    if (syncBackToPrefs && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      await _pushStateToBackground();
     }
   }
 
@@ -327,6 +546,16 @@ class PedometerService {
     return true;
   }
 
+  /// Resets static service state between unit tests
+  @visibleForTesting
+  static void resetForTest() {
+    _cadenceFilter?.dispose();
+    _cadenceFilter = null;
+    _lastRecordedDate = '';
+    _activeDate = '';
+    _eventChain = Future<void>.value();
+  }
+
   /// Mandatory lifecycle disposal to prevent memory leaks (Rule 4)
   static void dispose() {
     _stepCountSubscription?.cancel();
@@ -335,5 +564,9 @@ class PedometerService {
     _cadenceFilter = null;
     _hydrationReminderTimer?.cancel();
     _hydrationReminderTimer = null;
+    if (_taskCallbackRegistered && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      BackgroundStepService.removeTaskDataCallback(_onTaskData);
+      _taskCallbackRegistered = false;
+    }
   }
 }

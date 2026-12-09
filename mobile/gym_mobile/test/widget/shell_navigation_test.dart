@@ -39,7 +39,7 @@ void main() {
       expect(find.text('Gym Log'), findsOneWidget);
 
       // Verify TodayScreen content is shown
-      expect(find.text('ONYXFIT'), findsOneWidget);
+      expect(find.text('RUVANTA'), findsOneWidget);
       expect(find.text('Good Morning, Alex'), findsOneWidget);
       expect(find.text('DAILY STEPS'), findsOneWidget);
 
@@ -61,7 +61,8 @@ void main() {
 
       expect(find.text('Run & Distance'), findsOneWidget);
       expect(find.text('Start Run'), findsOneWidget);
-      expect(find.text('OUTDOOR (GPS)'), findsOneWidget);
+      expect(find.text('GPS READY'), findsOneWidget);
+      expect(find.text('INDOOR / TREADMILL'), findsNothing);
 
       await tester.pumpWidget(const SizedBox());
     });

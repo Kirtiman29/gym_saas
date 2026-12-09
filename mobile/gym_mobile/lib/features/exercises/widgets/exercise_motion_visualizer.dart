@@ -130,65 +130,76 @@ class _ExerciseMotionVisualizerState extends State<ExerciseMotionVisualizer>
                   ),
                   const SizedBox(width: 6),
                   if (widget.exercise.gifUrl != null) ...[
-                    GestureDetector(
-                      onTap: () => setState(() => _show3DAnatomy = true),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
-                        decoration: BoxDecoration(
-                          color: _show3DAnatomy ? AppColors.gold.withValues(alpha: 0.2) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            color: _show3DAnatomy ? AppColors.gold : Colors.transparent,
-                            width: 1,
-                          ),
-                        ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(LucideIcons.sparkles, size: 9, color: _show3DAnatomy ? AppColors.gold : AppColors.textMuted),
-                            const SizedBox(width: 3),
-                            Text(
-                              '3D ANATOMY',
-                              style: AppTypography.labelSm.copyWith(
-                                color: _show3DAnatomy ? AppColors.gold : AppColors.textMuted,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 9,
+                            GestureDetector(
+                              onTap: () => setState(() => _show3DAnatomy = true),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
+                                decoration: BoxDecoration(
+                                  color: _show3DAnatomy ? AppColors.gold.withValues(alpha: 0.2) : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                    color: _show3DAnatomy ? AppColors.gold : Colors.transparent,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(LucideIcons.sparkles, size: 9, color: _show3DAnatomy ? AppColors.gold : AppColors.textMuted),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      '3D ANATOMY',
+                                      style: AppTypography.labelSm.copyWith(
+                                        color: _show3DAnatomy ? AppColors.gold : AppColors.textMuted,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 9,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            GestureDetector(
+                              onTap: () => setState(() => _show3DAnatomy = false),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
+                                decoration: BoxDecoration(
+                                  color: !_show3DAnatomy ? AppColors.cyanWater.withValues(alpha: 0.2) : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                    color: !_show3DAnatomy ? AppColors.cyanWater : Colors.transparent,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(LucideIcons.activity, size: 9, color: !_show3DAnatomy ? AppColors.cyanWater : AppColors.textMuted),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      'KINEMATICS',
+                                      style: AppTypography.labelSm.copyWith(
+                                        color: !_show3DAnatomy ? AppColors.cyanWater : AppColors.textMuted,
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 9,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    GestureDetector(
-                      onTap: () => setState(() => _show3DAnatomy = false),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
-                        decoration: BoxDecoration(
-                          color: !_show3DAnatomy ? AppColors.cyanWater.withValues(alpha: 0.2) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                            color: !_show3DAnatomy ? AppColors.cyanWater : Colors.transparent,
-                            width: 1,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(LucideIcons.activity, size: 9, color: !_show3DAnatomy ? AppColors.cyanWater : AppColors.textMuted),
-                            const SizedBox(width: 3),
-                            Text(
-                              'KINEMATICS',
-                              style: AppTypography.labelSm.copyWith(
-                                color: !_show3DAnatomy ? AppColors.cyanWater : AppColors.textMuted,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 9,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    const SizedBox(width: 6),
                   ] else ...[
                     Expanded(
                       child: Text(
@@ -203,8 +214,8 @@ class _ExerciseMotionVisualizerState extends State<ExerciseMotionVisualizer>
                         ),
                       ),
                     ),
+                    const SizedBox(width: 6),
                   ],
-                  const Spacer(),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
@@ -522,85 +533,93 @@ class _ExerciseMotionVisualizerState extends State<ExerciseMotionVisualizer>
                     ),
                   ),
 
-                  // Control Buttons Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Speed Toggle Button
-                      InkWell(
-                        onTap: _cycleSpeed,
-                        borderRadius: BorderRadius.circular(6),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.cardHigh,
+                  // Control Buttons Row (Responsive across narrow screens)
+                  SizedBox(
+                    width: double.infinity,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Speed Toggle Button
+                          InkWell(
+                            onTap: _cycleSpeed,
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: AppColors.cardBorder),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(LucideIcons.gauge, size: 12, color: AppColors.textSecondary),
-                              const SizedBox(width: 4),
-                              Text(
-                                _playbackSpeed == 0.5
-                                    ? '0.5x Slow'
-                                    : (_playbackSpeed == 1.5 ? '1.5x Fast' : '1.0x Speed'),
-                                style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: AppColors.cardHigh,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: AppColors.cardBorder),
                               ),
-                            ],
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(LucideIcons.gauge, size: 12, color: AppColors.textSecondary),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    _playbackSpeed == 0.5
+                                        ? '0.5x Slow'
+                                        : (_playbackSpeed == 1.5 ? '1.5x Fast' : '1.0x Speed'),
+                                    style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
+                          const SizedBox(width: 8),
 
-                      // Play / Pause Button
-                      InkWell(
-                        onTap: _togglePlayPause,
-                        borderRadius: BorderRadius.circular(9999),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: AppColors.gold,
+                          // Play / Pause Button
+                          InkWell(
+                            onTap: _togglePlayPause,
                             borderRadius: BorderRadius.circular(9999),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.gold.withValues(alpha: 0.3),
-                                blurRadius: 6,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: AppColors.gold,
+                                borderRadius: BorderRadius.circular(9999),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.gold.withValues(alpha: 0.3),
+                                    blurRadius: 6,
+                                  ),
+                                ],
                               ),
-                            ],
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    _isPlaying ? LucideIcons.pause : LucideIcons.play,
+                                    size: 13,
+                                    color: Colors.black,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    _isPlaying ? 'Pause Motion' : 'Play Motion',
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                          child: Row(
+                          const SizedBox(width: 8),
+
+                          // Rep Indicator
+                          const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
-                                _isPlaying ? LucideIcons.pause : LucideIcons.play,
-                                size: 13,
-                                color: Colors.black,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                _isPlaying ? 'Pause Motion' : 'Play Motion',
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
+                              Icon(LucideIcons.repeat, size: 12, color: AppColors.emeraldBright),
+                              SizedBox(width: 4),
+                              Text('60 FPS Loop', style: TextStyle(fontSize: 10, color: AppColors.emeraldBright, fontWeight: FontWeight.w700)),
                             ],
                           ),
-                        ),
-                      ),
-
-                      // Rep Indicator
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          Icon(LucideIcons.repeat, size: 12, color: AppColors.emeraldBright),
-                          SizedBox(width: 4),
-                          Text('60 FPS Loop', style: TextStyle(fontSize: 10, color: AppColors.emeraldBright, fontWeight: FontWeight.w700)),
                         ],
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),

@@ -191,14 +191,23 @@ class _PlateCalculatorSheetState extends State<PlateCalculatorSheet> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        _StepperBtn(label: '-5kg', onTap: () => _updateWeight(_targetWeight - 5)),
-                        _StepperBtn(label: '-2.5kg', onTap: () => _updateWeight(_targetWeight - 2.5)),
-                        _StepperBtn(label: '+2.5kg', onTap: () => _updateWeight(_targetWeight + 2.5)),
-                        _StepperBtn(label: '+5kg', onTap: () => _updateWeight(_targetWeight + 5)),
-                      ],
+                    SizedBox(
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _StepperBtn(label: '-5kg', onTap: () => _updateWeight(_targetWeight - 5)),
+                            const SizedBox(width: 6),
+                            _StepperBtn(label: '-2.5kg', onTap: () => _updateWeight(_targetWeight - 2.5)),
+                            const SizedBox(width: 6),
+                            _StepperBtn(label: '+2.5kg', onTap: () => _updateWeight(_targetWeight + 2.5)),
+                            const SizedBox(width: 6),
+                            _StepperBtn(label: '+5kg', onTap: () => _updateWeight(_targetWeight + 5)),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
